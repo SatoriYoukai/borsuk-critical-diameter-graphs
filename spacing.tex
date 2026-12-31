@@ -1,0 +1,1104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,tikz}
+\definecolor{link}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={Minimum separation and edge counts in four-dimensional diameter graphs},pdfauthor={Siyuan Li}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}Minimum separation and edge counts\\in four-dimensional diameter graphs}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the proofs and constructions, wrote the paper
+and conducted the internal reviews. There has been no independent human verification.
+We make no priority claim.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+For $n$ points of diameter one in $\R^4$, how does the minimum separation
+$\rho$ constrain the number of diameter pairs? We obtain the sharp leading
+coefficient as a function of $\log(1/\rho)/(n\log n)$ under each of two
+neighbourhood conditions. For incomparable open neighbourhoods the coefficient
+increases from $1/8$ to $1/7$. For neighbourhoods of affine dimension at least
+three it increases from $1/6$ to $4/23$. In each case the deficit from the maximum decreases quadratically
+to zero at a finite threshold.
+\end{abstract}
+
+\section{A sharp bound in terms of separation}
+
+Let $X$ be an $n$-point set of diameter one in $\R^4$. Its diameter graph
+joins \emph{every} pair at distance one. Write $N(v)$ for the open neighbourhood,
+$e(S)$ for the number of edges induced by $S\subseteq X$, and
+$\rho=\min_{x\ne y\in X}|x-y|$. Consider the following two conditions separately.
+\begin{description}
+\item[$k=1$.] For all distinct $v,w$, we have $N(v)\not\subseteq N(w)$.
+This is stiffness \cite[Definitions 6.1 and 6.4]{D}.
+\item[$k=2$.] Every vertex $v$ satisfies $\dim\aff N(v)\ge3$.
+\end{description}
+
+\begin{theorem}\label{thm}
+Fix $k\in\{1,2\}$ and impose the corresponding condition.
+Write $(\alpha_1,\alpha_2)=(1/8,1/6)$ and $(b_1,b_2)=(1/7,4/23)$.
+For $\lambda\ge0$ define
+\[
+ G_k(\lambda)=b_k-(b_k-\alpha_k)\max\{1-2\lambda/b_k,0\}^2.
+\]
+Along every sequence with $n\to\infty$,
+\[
+ \limsup\frac{\log(1/\rho)}{n\log n}\le\lambda
+ \quad\Longrightarrow\quad \limsup\frac{e(X)}{n^2}\le G_k(\lambda).
+\]
+For each fixed $0\le\lambda\le b_k/2$ and every sufficiently large $n$,
+there are examples with
+\[
+ e(X)=G_k(\lambda)n^2+O(n),\qquad
+ \log(1/\rho)=\lambda n\log n+O(n).
+\]
+For $\lambda=0$ one can take $\rho\ge c/n$ with an absolute $c>0$.
+All these examples span $\R^4$ affinely and have chromatic number three.
+\end{theorem}
+
+Without a spacing condition the optimal leading coefficients are $b_k$
+\cite[Theorem~1]{L}, \cite[Theorem~1]{M}. We reprove the leading terms.
+Any fixed improvement over $\alpha_k$ forces $\rho\le n^{-\Omega(n)}$.
+To reach $b_k$, even along a subsequence, the lower limit of
+$\log(1/\rho)/(n\log n)$ along it must be at least $b_k/2$,
+namely $1/14$ or $2/23$. Both assertions follow by passing to subsequences.
+
+Deleting a vertex with neighbourhood contained in another allows one to
+copy the latter's colour. Hence the first bound applies to vertex-critical
+graphs. Our examples retain a triangle after any single deletion,
+so they give no lower bound in that class.
+Appendix~\ref{app:both} shows that imposing both conditions still gives $G_1$.
+Its joint example at $\lambda=0$ uses four colours.
+
+\newpage
+\section{The cost of a large pair of circles}\label{sec:block}
+
+We first study how edges are distributed among pairs of circles. One pair carries
+a large complete bipartite graph. Both neighbourhood conditions force
+many vertices to have neighbours outside this pair. The key question is
+how many of these outside neighbours can occupy a second pair.
+Sections~\ref{sec:contacts} and~\ref{sec:shrink} give two restrictions,
+only one of which uses the separation.
+
+A \emph{block} in $S\subseteq X$ consists of all points of $S$ on two
+concentric circles in orthogonal planes with positive radii $r,s$
+satisfying $r^2+s^2=1$. We require at least three points on each circle
+and call these two sets the sides of the block.
+All pairs across the sides are edges. For Lenz configurations and
+decompositions into several blocks see Kupavskii \cite[pp.~850--853]{K}.
+
+Any $K_{h,h}$ with $h\ge3$ lies in a block. Indeed each part lies
+on a unit sphere about a point of the other, so no three of its points
+are collinear. Taking differences of the four squared cross distances
+shows that the two spaces of differences are orthogonal. Each has
+dimension at least two, hence exactly two. The affine planes therefore
+meet in one point. With that point as origin, the cross distances
+give the required circles. Conversely, a point at distance one from
+three points on one side must lie on the opposite circle, by subtracting
+the three equations. Each outside point thus sees at most two points
+per side, where seeing means adjacency.
+
+\paragraph{Counting blocks.}
+Fix $h\ge3$. Repeatedly remove a block having at least $h$ points per
+side from the remaining set, starting with any $S\subseteq X$.
+If its successive side sizes are $a_i,b_i$, then
+\begin{equation}\label{peel}
+ 0\le e(S)-\sum_i a_i b_i \le 2n^2/h+n+o_h(n^2).
+\end{equation}
+Indeed there are at most $n/(2h)$ removals and at most $4n$ edges
+from each block to the remaining points. Within either circle the
+degree is at most two. The final remainder has no $K_{h,h}$.
+If it has $v>0$ vertices and $E$ edges, an ordered $h$-tuple
+sampled independently and uniformly has expected common degree
+at least $v(2E/v^2)^h$, by averaging the $h$th powers of degrees.
+Thus a second independent tuple completes all cross edges with
+probability at least $(2E/v^2)^{h^2}$ by convexity. A repetition is
+necessary and has probability $O_h(1/v)$. This gives $E=o_h(n^2)$
+uniformly, including bounded remainders.
+
+Taking $n\to\infty$ first and then $h\to\infty$ gives
+$e(S)\le |S|^2/4+o(n^2)$, since $\sum_i (a_i+b_i)\le |S|$.
+If every block in $X$ has at most $n/2$ points, so does every
+removed block, giving $e(X)\le n^2/8+o(n^2)$.
+Also, if $e(X)\ge\varepsilon n^2$, some circle contains
+$\Omega_\varepsilon(n)$ points. Indeed take $h>4/\varepsilon$
+in \eqref{peel} and bound $\sum_i a_i b_i$ by $n\max_i a_i$.
+The circumference is at most $2\pi$, so $\rho=O_\varepsilon(1/n)$.
+This also follows from \cite[Lemma~7]{K}, or from
+\cite[Theorem~2.1]{PRV} with interval $[1,2]$ since distances are at most one.
+
+\paragraph{Outside neighbours.}
+Take a block $A,B$ in $X$ and put $T=X\setminus(A\cup B)$.
+Among $j$ points of one side having no neighbour on that side,
+we can match at least $(j-1)/k$ to distinct points of $T$.
+For $k=2$ each needs an outside neighbour since the other side
+is planar. Choose one each and discard repetitions, of multiplicity
+at most two. For $k=1$ assume $j\ge2$. The outside neighbour sets
+are pairwise incomparable since the neighbours inside the block
+are identical. They are nonempty, and singletons have their elements
+to themselves. In every subfamily the remaining sets have size at
+least two and each element occurs at most twice. Thus the union has
+at least the size of the subfamily. This gives a matching by Hall's theorem. To see this directly, start
+from an unmatched point in a maximum matching. Follow unmatched
+edges to the outside and matched edges back. Every reachable
+outside point must be matched, or we could augment. The reachable
+starting-side points then outnumber their neighbours, a contradiction.
+
+\newpage
+\section{Contacts with a second block}\label{sec:contacts}
+
+Translate the centre of $A,B$ to zero. Write $P,Q$ for their planes,
+$p,p_Q$ for the respective projections and $r\ge s$ for the respective radii.
+The points of $A$ lie on an arc of angular length at most $\pi/2$.
+Indeed $r\ge1/\sqrt2$ so the smaller angle between any two is at most
+$\pi/2$. Measuring from any one point in $[-\pi/2,\pi/2]$,
+we see that the extreme angles also differ by at most $\pi/2$.
+Only the two extremes can see each other on $A$. Write $A_0$ for
+the points left after removing the extremes.
+
+We will apply two restrictions to a second block in $T$.
+The first concerns opposite sides of the first block. The second,
+proved in Section~\ref{sec:shrink}, concerns the single side $A_0$.
+
+\begin{lemma}\label{opposite}
+Let $C,D\subseteq T$ be completely joined to each other.
+Either at most six points of $A$ see $C$ or at most six points of $B$ see $D$.
+\end{lemma}
+
+\begin{proof}
+For a nonempty finite set $M$ on a circle centred at zero, let
+$h_M(d)=\max_{x\in M}d\cdot x$, for nonzero $d$ in its plane.
+Call a point exceptional if it attains a nonpositive maximum
+for some $d$. There are at most two such points. Indeed if there is any
+such $d$, order $M$ on the resulting closed semicircle.
+At an interior point with neighbours at angular gaps $u,v>0$
+on the left and right, let $\alpha,\beta$ be the radial and positive
+tangential components of any direction maximised there.
+Comparison with both neighbours gives
+\begin{equation}\label{tangent}
+ -\alpha\tan(u/2)\le\beta\le\alpha\tan(v/2).
+\end{equation}
+Since $u,v<\pi$, this requires $\alpha>0$.
+
+For a fixed point $w$ strictly inside the circle, there are at most two
+$x\in M$ with $d\cdot w\ge h_M(d)=d\cdot x>0$ for some $d$.
+Indeed $w\ne0$ in that case. The open arc where $d\cdot z>h_M(d)$
+contains the radial direction of $w$ and avoids $M$. Its endpoint
+$x$ is the first point met from that direction in one of the two senses.
+
+For each nonexceptional $x_i\in A$ seeing $C$ choose a neighbour $z_i\in C$.
+For each nonexceptional $y_j\in B$ seeing $D$ choose $t_j\in D$ adjacent to it.
+Write $d_i=-p(z_i)$ and $f_j=-p_Q(t_j)$.
+These are nonzero, since otherwise $z_i\in B$ or $t_j\in A$.
+Comparing distances from $z_i$ to $A$ and from $t_j$ to $B$ gives
+\[
+  2h_A(d_i)=s^2-|z_i|^2>0,\qquad
+  2h_B(f_j)=r^2-|t_j|^2>0,
+\]
+with maxima at $x_i,y_j$. Thus $|p(t_j)|<r$ and $|p_Q(z_i)|<s$.
+Expanding each cross distance gives
+\[
+ 0=\tfrac12(|z_i-t_j|^2-1)
+ =d_i\cdot p(t_j)-h_A(d_i)+ f_j\cdot p_Q(z_i)-h_B(f_j).
+\]
+The first difference is nonnegative for at most two $i$ per $j$,
+the second for at most two $j$ per $i$. At least one must be nonnegative.
+Hence the two list sizes $a',b'$ satisfy $a'b'\le2(a'+b')$.
+One is at most four, giving six upon restoring exceptions.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\alab in {0/A,7.8/A_0}{
+\foreach \y/\llab/\rlab in {1.15/\alab/B,0/C/D}{
+ \draw[gray,line width=1.7pt] (\x+1,\y)--(\x+4.5,\y);
+ \foreach \u/\name in {1/\llab,4.5/\rlab}{
+ \node[draw,fill=white,minimum width=1.1cm,minimum height=.52cm] at (\x+\u,\y) {$\name$};
+ }}
+}
+\draw[link,thick,dashed] (1,.88)--(1,.27) (4.5,.88)--(4.5,.27)
+ (8.8,.88)--(8.8,.27) (9.32,.88)--(11.78,.27);
+\node at (2.75,-.68) {Opposite sides (Lemma~\ref{opposite})};
+\node at (10.55,-.68) {One side (Lemma~\ref{small})};
+\end{tikzpicture}
+
+\small Solid lines denote complete adjacency. Dashed lines indicate
+the contacts to be counted. The second block lies outside the first.
+\end{center}
+
+\newpage
+\section{How contacts on one side force small gaps}\label{sec:shrink}
+
+\begin{lemma}\label{small}
+Suppose $e(B)=\Omega(n)$. Let $C,D$ be subsets of the two
+respective sides of a block in $T$, each of size $\Omega(n)$.
+Assign to each point of $C\cup D$ exactly $q\in\{1,2\}$ neighbours
+in $A_0$, with no neighbour assigned twice. Then
+\[
+ \log(1/\rho)\ge(q/2)\min\{|C|,|D|\}\log n-O(n).
+\]
+\end{lemma}
+
+The proof has two steps. The matching forces one of the two new arcs
+to run almost parallel, after projection onto $P$, to a short arc of $A$.
+The gaps on the two arcs then constrain each other. In one direction the
+comparison gains a factor $O(n^{-2})$.
+
+\subsection*{Locating the second pair of circles}
+
+Since $B$ has an internal edge, $s\ge1/2$. A unit chord on $B$
+subtends the angle $\theta=2\arcsin(1/(2s))$. If $\theta<\pi$,
+orient every unit chord through the angle $\theta$ counterclockwise.
+Their terminal points are distinct. After each such point the
+open arc of angle $2\pi-2\theta$ is empty, since every point of this
+arc would be more than one from the initial point. The open arcs
+are disjoint. Thus $\pi-\theta=O(1/n)$, also true for $\theta=\pi$, and
+\[
+ s=1/2+O(n^{-2}),\qquad r=\sqrt3/2+O(n^{-2}).
+\]
+
+Choose one assigned neighbour per point as a match.
+Suppose $y\in C\cup D$ is matched to $x\in A_0$. The vector
+$-p(y)$ is nonzero since $y\notin B$, and its scalar product
+with $A$ is maximal at $x$. By \eqref{tangent} its angle with $x$ is
+at most $\pi/4$. Hence
+\[
+ s^2-|y|^2=2(-p(y))\cdot x\ge\sqrt2\,r|p(y)|>0.
+\]
+Taking any $z$ on the other side among $C,D$, we have $|y-z|=1$
+and $|z|<s$. Consequently $1-s<|y|<s$, so
+\[
+ |p(y)|=O(n^{-2}),\qquad |y+z|^2=2|y|^2+2|z|^2-1=O(n^{-2}).
+\]
+Normalise the $Q$-projection of one point of $C$ to obtain a unit
+vector $f$. Applying the last estimate first to $D$, then to $C$, gives
+\begin{equation}\label{locations}
+ y=f/2+O(n^{-1})\quad(y\in C),\qquad z=-f/2+O(n^{-1})\quad(z\in D).
+\end{equation}
+
+Let $o$ be the centre of the new pair of circles. Their radii are
+bounded away from zero. Otherwise assume along a subsequence
+that the radius of $C$ tends to zero. Then $o=f/2+o(1)$ and the
+radius of $D$ tends to one. The points of $D$ lie on a short arc.
+Take an interior point $z$ with match $x$. The scalar product of
+$o-x$ with the radius vectors is maximal at $z-o$, by the distance
+constraint. Thus $(x-o)\cdot(z-o)\le0$ by \eqref{tangent}, also valid
+if the projection of $o-x$ onto the circle plane vanishes. Yet
+$z-o=-f+o(1)$ and $x\perp f$, giving $1/2+o(1)$, a contradiction.
+Interchanging $C,D$ proves the other bound.
+
+For any chord direction $h=(y'-y)/|y'-y|$ of $C$ and $z\in D$,
+we have $(y-z)\cdot h=-|y'-y|/2$, so $h\cdot f=O(1/n)$ by
+\eqref{locations}. The same holds for $D$. After interchanging
+the sides if necessary, we can assume
+\begin{equation}\label{transverse}
+ |p(h)|\ge1/2\qquad\text{for every chord direction of } C.
+\end{equation}
+Indeed if each side had a violating direction, the two orthogonal
+unit vectors would each have squared projection greater than
+$3/4-O(n^{-2})$ onto the same line $Q\cap f^\perp$, which is impossible.
+
+\newpage
+\subsection*{Ordering the contacts}
+
+The arc containing $C$ has angular length $O(1/n)$ by
+\eqref{locations} and the lower bound on its radius $c$.
+Choose a positive orientation, remove the two extreme points and
+list the remaining points $y_1,\ldots,y_m$ in order, $m=\Omega(n)$.
+Write $x_i\in A_0$ for their matches, $v_i$ for the positive unit
+tangents at $y_i$, and $h_*$ for any positive unit chord direction of $C$.
+
+Since $y_i$ was interior before removal, \eqref{tangent} applied to
+$o-x_i$ on that original arc gives $|(x_i-o)\cdot v_i|=O(1/n)$.
+Here $|o-x_i|\le2$. All positive unit chord directions and tangents
+on the arc differ by $O(1/n)$. Thus $f\cdot v_i=O(1/n)$ and
+$o\cdot v_i=y_i\cdot v_i=O(1/n)$ by \eqref{locations}.
+It follows that $x_i\cdot h_*=O(1/n)$.
+
+Let $e=p(h_*)/|p(h_*)|$. By \eqref{transverse}, each $x_i/r$
+is within $O(1/n)$ of a unit vector perpendicular to $e$ in $P$.
+They all lie near the same such vector $g$, since their pairwise
+scalar products are nonnegative. Write
+\[
+ x_i/r=g\cos\alpha_i+e\sin\alpha_i,\qquad |\alpha_i|=O(1/n).
+\]
+For $i<j$, the two matched distances are one and the exchanged
+distances at most one. Subtracting squares gives
+$(x_j-x_i)\cdot(y_j-y_i)\le0$. If $\alpha_j>\alpha_i$,
+the unit directions would be $e+O(1/n)$ and $h_*+O(1/n)$,
+with positive scalar product. Hence $\alpha_i$ strictly decreases.
+In particular, any unit chord direction of the $x_i$ and any $v_j$
+have scalar product of absolute value at least $1/3$ for large $n$.
+
+\subsection*{Comparing consecutive gaps}
+
+Set $\Delta_i=\alpha_i-\alpha_{i+1}$ and $\delta_i=|y_i-y_{i+1}|$
+for $1\le i<m$. We claim that for a constant $L$ independent of $i,n$
+and $2\le i\le m-2$,
+\begin{equation}\label{gaps}
+ \delta_i\le L n^{-2}\max_{|j-i|\le1}\Delta_j,\qquad
+ \Delta_i\le L\max_{|j-i|\le1}\delta_j .
+\end{equation}
+Let $w_i$ be the unit tangent at $x_i$ for increasing angle.
+The scalar product of $-p(y_i)$ with the $x$-list is maximal at $x_i$.
+As $|p(y_i)|=O(n^{-2})$, \eqref{tangent} gives
+$|y_i\cdot w_i|=O(n^{-2})\max(\Delta_{i-1},\Delta_i)$.
+Apply this also at $i+1$ and use $|w_{i+1}-w_i|\le\Delta_i$.
+Since $w_i=e+O(1/n)$, we obtain
+\[
+ \delta_i/3\le |(y_{i+1}-y_i)\cdot w_i|
+      \le O(n^{-2})\max_{|j-i|\le1}\Delta_j .
+\]
+Conversely, apply \eqref{tangent} on the shortened $y$-list with
+$o-x_i$ and $o-x_{i+1}$. The angular gaps are bounded by a constant
+times the chord lengths. Hence $|(x_j-o)\cdot v_j|$ for $j=i,i+1$
+is at most $O(1)\max_{|j-i|\le1}\delta_j$.
+Since $|v_i-v_{i+1}|=\delta_i/c$, the same holds for
+$|(x_{i+1}-x_i)\cdot v_i|\ge 2r\sin(\Delta_i/2)/3$.
+This proves \eqref{gaps}.
+
+For $3\le i\le m-3$ we now have
+$\Delta_i\le L^2 n^{-2}\max_{|j-i|\le2}\Delta_j$.
+Start at $i=\lfloor m/2\rfloor$ and repeatedly move to a maximiser.
+Each step moves at most two places, so we can take $\lfloor m/4\rfloor-2$
+steps for large $m$. The initial gap is at most
+$(\pi/2)(L^2/n^2)^{\lfloor m/4\rfloor-2}$, and its chord is no longer.
+Thus $\log(1/\rho)\ge(m/2)\log n-O(n)$, as required when $q=1$.
+
+\newpage
+\subsection*{Two contacts per point}
+
+Now suppose $q=2$. Use the same $e,g$ and write $\alpha_i^1,\alpha_i^2$
+for the angles of both assigned points at $y_i$. Indeed the argument
+giving $x_i\cdot h_*=O(1/n)$ applies to either choice and all assigned
+points lie on the same short arc of $A$. The ordering argument gives
+$\alpha_i^a>\alpha_{i+1}^b$ for every $a,b\in\{1,2\}$. Thus the
+spread of these four angles is one of the four cross differences.
+By the second inequality of \eqref{gaps} it is at most
+$L\max_{|j-i|\le1}\delta_j$ for $2\le i\le m-2$.
+The estimate is uniform in the choices, since the radius bound
+and the scalar product bound $1/3$ hold for all of them.
+
+The saving now comes from an exact angle bisector. The vector
+$-p(y_i)$ has equal positive scalar products with both assigned points,
+so it points along their internal bisector. The same holds for $i+1$.
+For a unit tangent $w$ at any of the four angles, both bisectors have
+scalar product with $w$ bounded in absolute value by the spread above.
+As $w=e+O(1/n)$ and $|p(y_j)|=O(n^{-2})$, we obtain
+\[
+ \delta_i/3\le |(y_{i+1}-y_i)\cdot w|
+       \le O(n^{-2})\max_{|j-i|\le1}\delta_j.
+\]
+The index now moves at most one place at a time. Starting in the middle,
+we have $\lfloor m/2\rfloor-2$ steps, so
+$\log(1/\rho)\ge m\log n-O(n)$ since $\rho\le\delta_i\le1$.
+As $m=|C|-2$ after the possible interchange of sides,
+this completes Lemma~\ref{small}.\hfill$\square$
+
+\section{Bounding the edge count}\label{sec:upper}
+
+Fix $\lambda$ as in Theorem~\ref{thm} and pass to a subsequence
+realising the upper limit of $e(X)/n^2$. We may assume this limit
+exceeds $\alpha_k\ge1/8$. Section~\ref{sec:block} gives a block $A,B$
+in $X$ of size greater than $n/2$, with the radius of $A$ at least
+that of $B$. Pass to a further subsequence on which $e(B)/n$ converges and
+\[
+ |A|/n\to a,\qquad |B|/n\to b,\qquad |T|/n\to t,
+ \qquad a+b+t=1,\qquad 0\le t\le1/2.
+\]
+Since there are only $O(n)$ edges inside sides or to the outside,
+\begin{equation}\label{count}
+ e(X)/n^2=ab+e(T)/n^2+o(1).
+\end{equation}
+
+Let $z_n$ be the largest smaller side size among blocks in $T$,
+divided by $n$, or zero if there is no block.
+Set $\eta=2\lambda/k$. We claim that for some $u\in\{a,b\}$,
+\begin{equation}\label{cost}
+ u\le kt,\qquad \limsup z_n\le kt-u+\eta .
+\end{equation}
+
+\paragraph{Few edges on the smaller circle.}
+If $e(B)=o(n)$, take $u=\min(a,b)$. All but $o(n)$ points of each
+side have no neighbours on their own side. By Section~\ref{sec:block},
+match from $A$ and $B$ separately to two sets in $T$, each of size
+at least $(u/k-o(1))n$. The sets may overlap. In particular $u\le kt$.
+If both sides of a block in $T$ had more than $(t-u/k+\varepsilon)n$
+points infinitely often for a fixed $\varepsilon>0$, its first
+side would contain at least $\varepsilon n/2$ points of the first
+set and its second side that many of the second set. This contradicts
+Lemma~\ref{opposite}. Hence $\limsup z_n\le t-u/k\le kt-u$.
+
+\newpage
+\paragraph{Many edges on the smaller circle.}
+If $e(B)=\Omega(n)$, take $u=a$. Assign each point of $A_0$ an outside
+neighbour, using each at most $k$ times, as in Section~\ref{sec:block}.
+Here $a>0$ since the limiting edge density exceeds $1/8$ and
+$e(T)/n^2\le t^2/4+o(1)$. Thus $u\le kt$, and the number of points
+of $T$ used fewer than $k$ times is at most
+$k|T|-|A_0|=(kt-u+o(1))n$.
+If \eqref{cost} failed by a fixed $\varepsilon>0$ along a subsequence,
+some block in $T$ would have at least $(\eta+\varepsilon/2)n$
+points on each side used exactly $k$ times. Applying Lemma~\ref{small}
+to these subsets with $q=k$ would contradict the bound on
+$\log(1/\rho)$. This proves \eqref{cost}.
+
+\paragraph{Combining the remaining blocks.}
+Each block removed in \eqref{peel} from $T$ extends to one in $T$.
+For a removed block of size $nx$ the cross count divided by $n^2$
+is thus at most
+\[
+ F_{z_n}(x),\qquad
+ F_z(x)=\begin{cases} x^2/4&0\le x\le2z,\\
+                      z(x-z)&x\ge2z .
+ \end{cases}
+\]
+This is the maximum product with sum $x$ and smaller factor at most $z$.
+The function is nondecreasing in both variables and convex in $x$,
+so $F_z(0)=0$ gives $F_z(x)+F_z(y)\le F_z(x+y)$.
+Applying \eqref{peel}, then taking the two limits as before,
+gives $\limsup e(T)/n^2\le F_{kt-u+\eta}(t)$.
+
+\paragraph{Optimising the two block sizes.}
+By \eqref{count} our upper bound is
+\[
+ H(t)=u(1-t-u)+F_{kt-u+\eta}(t),\qquad u/k\le t\le1/2 .
+\]
+For fixed $u$ write $z=kt-u+\eta$. Where $z\le t/2$,
+$H'(t)=-\eta-2(k-1)z\le0$. On the remaining interval $H$ is convex.
+Thus its maximum occurs at an endpoint. At $1/2$ the value is at most
+$u(1/2-u)+1/16\le1/8$. At $t=u/k$ it is at most
+\begin{equation}\label{quad}
+ u-(1+1/k)u^2+u^2/(4k^2)
+   = b_k-(u-2b_k)^2/(4b_k).
+\end{equation}
+This already gives the bound without a spacing condition, since
+$F_z(t)\le t^2/4$ alone gives a convex bound in $t$ with these endpoint
+values. It proves the theorem's upper bound for $\eta\ge b_k/k$.
+
+Suppose now $0\le\eta<b_k/k$. For $u\ge2k\eta$ the exact value at $u/k$ is
+\[
+ J(u)=u(1+\eta/k)-(1+1/k)u^2-\eta^2.
+\]
+For $u\le2k\eta$ use \eqref{quad}, increasing up to $2k\eta<2b_k$
+and equal to $J(2k\eta)$ there. The unrestricted maximum of $J$ occurs
+at $u_*=(k+\eta)/(2(k+1))$, giving
+\[
+ J(u_*)=\frac{k}{4(k+1)}(1+\eta/k)^2-\eta^2=G_k(\lambda),
+\]
+by $\eta=2\lambda/k$ and $b_k=k^2/(4k(k+1)-1)$.
+This completes the upper bound.
+
+\newpage
+\section{Examples with separation of order \texorpdfstring{$1/n$}{1/n}}\label{sec:linear}
+
+The main contribution will come from one block $A,B$ with $B$
+occupying about half the vertices. Put a matching in $B$.
+Group the points of $A$ in sets of size $k$ and give each set one
+outside neighbour. A final one or two points will ensure the required
+neighbourhood condition at the outside vertices.
+
+Write $P=\langle e_1,e_2\rangle$ and $Q=\langle e_3,e_4\rangle$
+in the standard basis. Choose integers $m,M,H$ with
+$n=(k+1)m+2M+H$. For $k=1$ choose $m$ nearest to $n/4$,
+with $H=1$ for odd $n$ and $H=2$ for even $n$.
+For $k=2$ set $H=2$ and take $m$ nearest to $n/6$ among integers
+of the same parity as $n$. Break all ties arbitrarily.
+Thus $m=n/(2(k+1))+O(1)$ and $M=n/4+O(1)$.
+
+\paragraph{The two circles.}
+For a small constant $\tau>0$ to be fixed, set
+\[
+ \beta=\tau/M,\qquad s=1/(2\cos\beta),\qquad r=\sqrt{1-s^2}.
+\]
+In $Q$ take $B$ on the circle of radius $s$ about zero at angles
+\[
+ 6j\beta,\quad \pi+6j\beta-2\beta \qquad (0\le j<M)
+\]
+in the basis $(e_4,e_3)$. Points in the same column are close.
+Across columns the angular deviation from $\pi$ is $|6(j-i)-2|\beta$,
+minimised at $2\beta$ precisely when $i=j$.
+The longest chords have length $2s\cos\beta=1$ and form a matching.
+
+Write $u(\theta)=e_1\cos\theta+e_2\sin\theta$. Put
+\[
+ \theta_i=(2i-m-1)\tau/m,\quad \gamma=(k-1)\tau/(4m),
+ \quad A_i=\{r u(\theta_i\pm\gamma)\}\qquad (1\le i\le m).
+\]
+Then $A=\bigcup_i A_i$ is independent, $|A_i|=k$ and all pairs
+across $A,B$ are edges.
+
+\paragraph{The $m$ outside neighbours.}
+Take $C=\{C_1,\ldots,C_m\}$ with
+\[
+ C_i=-\lambda_i u(\theta_i)-\sigma_i T(\lambda_i)e_3,\qquad
+ T(\lambda)=\sqrt{s^2-\lambda^2-2r\lambda\cos\gamma}.
+\]
+The signs $\sigma_i$ and positive $\lambda_i$ will be specified below.
+Since
+\[
+ |ru(\theta)-C_i|^2=1+2r\lambda_i\big(\cos(\theta-\theta_i)-\cos\gamma\big),
+\]
+the points of $A$ at distance one from $C_i$ are exactly $A_i$.
+All other $A$ points are strictly closer to $C_i$.
+
+\paragraph{The final $H$ points.}
+Set
+\[
+ \lambda_0=1/20,\qquad d=3/10,\qquad h=(k-1)/20,\qquad
+ p=\sqrt{1-(T(\lambda_0)+d)^2-h^2}-\lambda_0.
+\]
+For $k=1$, use the positive sign alone if $H=1$, both signs otherwise.
+Divide the indices as equally as possible among the available signs
+$\sigma_i$ and take one $D_\sigma=p e_1+\sigma d e_3$ per sign.
+For $k=2$, take all $\sigma_i=1$ and $D_\pm=p e_1+d e_3\pm h e_4$.
+Denote the last group by $D$.
+
+We want $C_i$ to see $D_{\sigma_i}$ when $k=1$ and both points of $D$
+when $k=2$. In either case we need
+\begin{equation}\label{root}
+ F(\theta_i,\lambda_i)=0,\quad
+ F(\theta,\lambda)=\lambda^2+2p\lambda\cos\theta+p^2+
+                    (T(\lambda)+d)^2+h^2-1 .
+\end{equation}
+For $k=1$ the other sign, if present, reduces the squared distance by
+$4dT(\lambda_i)$.
+
+\newpage
+\subsection*{Choosing a uniform angular range}
+
+At $\tau=0$ we have $r=\sqrt3/2$, $s=1/2$, $\beta=\gamma=0$,
+$.40<T(\lambda_0)<.41$ and $.65<p<.67$ by substitution.
+At these parameters $F(0,\lambda_0)=0$ and
+\[
+ \tfrac12 F_\lambda(0,\lambda_0)
+     =p-r-d(\lambda_0+r)/T(\lambda_0)<0.
+\]
+Choose two fixed numbers on opposite sides of $\lambda_0$,
+arbitrarily close to it and above $.04$, with opposite signs of $F$.
+The signs and positivity of the radicands persist uniformly for
+small $\tau$, because $|\theta_i|,\beta,\gamma\le\tau$.
+Take a root between these numbers, making identical choices at
+opposite angles as \eqref{root} permits.
+
+At the limiting parameters and $\lambda_i=\lambda_0$, the diameters
+within $A,C,D$ are at most $0,.82,.6$, respectively.
+The squared distances across $B,C$, across $B,D$ and across $A,D$
+are bounded respectively by
+\[
+ .25+.05^2+.41^2,\qquad .67^2+.3^2+.55^2,\qquad
+ (\sqrt3/2-.65)^2+.3^2+.05^2 .
+\]
+All are below one. The angles in $B$ lie within $8\tau$ of $0$ or $\pi$.
+Hence by first narrowing the root interval and then fixing a sufficiently
+small $\tau>0$ all these distances remain below one for every $m,M$.
+
+The four groups are uniformly separated by the lengths of their
+$P$-projections, tending to $\sqrt3/2,0,.05,p$ in the same limit.
+Within $D$ the separation, when applicable, is fixed.
+The least angular gaps in $A,B$ are at least $\tau/(2m),6\beta$,
+respectively. The $P$-projections of $C_i,C_j$ are at distance at least
+$.04|u(\theta_i)-u(\theta_j)|$ by the cosine law. This proves
+$\rho\ge c/n$. Each circle of the block contains three noncollinear
+points, so the affine span is $\R^4$.
+
+\subsection*{Checking the neighbourhoods}
+
+For $k=1$ write $A_i=\{x_i\}$, let $z'$ be the mate of $z\in B$,
+and write $C^\sigma=\{C_i:\sigma_i=\sigma\}$. We have
+\[
+ N(x_i)=B\cup\{C_i\},\quad N(z)=A\cup\{z'\},\quad
+ N(C_i)=\{x_i,D_{\sigma_i}\},\quad N(D_\sigma)=C^\sigma .
+\]
+Within each group the neighbourhoods are distinct and equinumerous
+or disjoint. Only $C$ vertices see $D$, and the other vertices
+have degree greater than two. The neighbourhood of $D_\sigma$ lies
+in $C$, where $x_i,z$ have at most one neighbour each, and both have
+neighbours outside $C$. Finally $x_i,z$ are adjacent. This proves stiffness.
+
+For $k=2$ each point of $A$ or $B$ sees the opposite side and a point
+off its plane. Each $C_i$ sees the pair $A_i$ and both $D$ points.
+The within-pair differences lie in $P$ and along $e_4$, respectively,
+and a cross difference has nonzero $e_3$ component.
+It remains to show that $C=N(D_\pm)$ spans three dimensions.
+
+If $C$ were coplanar, there would be constants $a,b,c$, not all zero,
+with $a\lambda_i\cos\theta_i+b\lambda_i\sin\theta_i+cT(\lambda_i)$
+constant. Symmetry forces $b=0$. By \eqref{root},
+\[
+ 2p\lambda_i\cos\theta_i=2r\lambda_i\cos\gamma-2dT(\lambda_i)
+                             +1-s^2-p^2-d^2-h^2.
+\]
+Substitution puts $(\lambda_i,T(\lambda_i))$ on a line, since the
+coefficient of $\lambda_i$ is nonzero if $a\ne0$, and otherwise $c\ne0$.
+Yet $(\lambda_i+r\cos\gamma)^2+T(\lambda_i)^2=s^2+r^2\cos^2\gamma$.
+There can be at most two such pairs. The displayed equation recovers
+$\cos\theta_i$ from the pair and there are at least three values, a contradiction.
+
+In both cases $e(X)=2kmM+M+2km=\alpha_k n^2+O(n)$.
+Colour $A,D$ with colour one, $C$ with colour two and the columns of $B$
+with colours two and three. The matching in $B$ gives triangles with $A$.
+
+\newpage
+\section{Attaining the curve at positive parameters}\label{sec:positive}
+
+Fix $0<\lambda\le b_k/2$. We now realise the maximising proportions
+in Section~\ref{sec:upper}. Put
+\[
+ \eta=2\lambda/k,\qquad u_*=\frac{k+\eta}{2(k+1)},\qquad t_*=u_*/k .
+\]
+Then $t_*\ge 2\eta$ since $\eta\le b_k/k$. We use two blocks
+$A,B$ and $C,D$ with $C,D$ accounting for all of $T$.
+The desired proportions of $A,B,C,D$ are
+$u_*,1-t_*-u_*,\eta,t_*-\eta$.
+
+The construction in \cite[Sections 2--3]{M} places the second pair of
+circles so that each of its points excludes an open arc on the $A$ circle,
+in the sense of \cite[p.~20]{S}. The endpoints give contacts. Here we
+tilt the second pair so that the tangents at the centres of its two
+short arcs have very different projections onto $P$. On one side
+the successive levels shrink by a factor of order $n^{-2}$.
+On the other a fixed ratio suffices.
+
+\paragraph{Counts and circles.}
+Choose $m$ nearest to $\eta n$ and $s_0$ the nearest even integer to
+$t_*n$. Set $\ell=s_0-m$, $h=n\bmod 2$. Aim for
+\[
+  |C|=m,\qquad |D|=\ell,\qquad |A|=ks_0-h,\qquad |B|=2M=n-(k+1)s_0+h .
+\]
+All four counts are linear in $n$ and $M$ is integral. Use the first
+pair of circles and the two columns of $B$ from Section~\ref{sec:linear}
+with $\beta=1/(1200M)$, $s=1/(2\cos\beta)$ and $r=\sqrt{1-s^2}$.
+Write $x(u)=r(e_1\cos u+e_2\sin u)$ for the $A$ circle. Put
+\[
+ g=\sqrt3/2,\quad a=g-r=\frac{\tan^2\beta}{4(g+r)}=\Theta(n^{-2}),
+ \quad H=\tfrac12-a,\quad w=2\sqrt a,\quad z=\sqrt{1-w^2}.
+\]
+
+Place $C,D$ respectively on the circles
+\[
+ \begin{aligned}
+ c(t)&=He_1+\tfrac12(-e_1+e_3)\cos t -(z e_2+w e_4)\sin t/\sqrt2,\\
+ f(t)&=He_1+\tfrac12(-e_1-e_3)\cos t -(w e_2-z e_4)\sin t/\sqrt2 .
+ \end{aligned}
+\]
+The four coefficient vectors are mutually orthogonal of length $1/\sqrt2$.
+Thus $C,D$ are completely joined to each other.
+
+\paragraph{Endpoints in half-angle coordinates.}
+Write $U=\tan(u/2)$, $Y=\tan(t/2)$. Set
+$R_c=\sqrt2\,r z$, $R_f=\sqrt2\,r w$,
+$J=g-1/2$, $K=2ra-H(1+2r)Y^2$. For $v=c,f$ we have
+\[
+ \frac{(1+U^2)(1+Y^2)}{2}\big(|x(u)-v(t)|^2-1\big)
+     =-K U^2+2R_v UY-JY^2 .
+\]
+Indeed the squared distance excess before multiplication equals
+$H(1-\cos t)+2rH(1-\cos u)-r(1-\cos t\cos u)+R_v\sin t\sin u$.
+For $0<Y\le a/1000$ and large $n$ we have $3a/4<K<2a$,
+$1/3<J<1/2$, $1<R_c<2$ and $2\sqrt a<R_f<3\sqrt a$.
+The two positive roots are
+\[
+ l_v(Y)=\frac{JY}{R_v+\sqrt{R_v^2-KJ}},\qquad
+ u_v(Y)=\frac{(R_v+\sqrt{R_v^2-KJ})Y}{K}.
+\]
+The distance exceeds one precisely between them. Negative $Y$ reflects
+the interval about zero. The bounds just given imply
+\begin{equation}\label{bounds}
+ \begin{aligned}
+ Y/12&<l_c(Y)<Y/2,& Y/(2a)&<u_c(Y)<6Y/a,\\
+ Y/(18\sqrt a)&<l_f(Y)<Y/(4\sqrt a),&
+ Y/\sqrt a&<u_f(Y)<8Y/\sqrt a .
+ \end{aligned}
+\end{equation}
+
+\newpage
+\subsection*{Choosing contacts on the two arcs}
+
+From now on we specify points by half-angle tangents.
+For the $m$ points of $C$ use
+\[
+ L=\lceil km/4\rceil,\qquad Y_1=a/10000,\qquad
+ Y_{i+1}=aY_i/256\quad(1\le i<L).
+\]
+At each level use the following parameters. The second row in each
+case gives the $A$ parameters to add for the corresponding $C$ point.
+Stop after the first $m$ columns across successive levels, using
+an initial segment of the last level if needed.
+
+\[
+ \setlength{\arraycolsep}{3.6pt}
+ \begin{array}{c|cccc}
+ k=1:\ C&Y_i&2Y_i&-Y_i&-2Y_i\\
+ A& l_c(Y_i)& u_c(2Y_i)&-l_c(Y_i)&-u_c(2Y_i)
+ \end{array}
+ \qquad
+ \begin{array}{c|cc}
+ k=2:\ C&Y_i&-Y_i\\
+ A& l_c(Y_i),u_c(Y_i)&-l_c(Y_i),-u_c(Y_i)
+ \end{array}
+\]
+By \eqref{bounds} the absolute values throughout the closed intervals
+at level $i$ lie between $Y_i/12$ and $12Y_i/a$.
+The next level ends below $12Y_{i+1}/a<Y_i/16$.
+Opposite signs and different levels thus never interfere.
+For $k=1$ two points at the same level may have the same sign.
+For the positive pair the intervals overlap since $l_c(2Y_i)<Y_i<u_c(Y_i)$.
+The chosen endpoints are the outermost ones.
+Indeed $l_c(2Y_i)>l_c(Y_i)$ since the numerator doubles and the
+denominator stays between $R_c$ and $2R_c$. Also
+$u_c(2Y_i)>u_c(Y_i)$ since its numerator increases and $K$ decreases.
+Reflection handles the negative pair. Each selected $A$ point
+therefore sees exactly its designated point of $C$.
+Put $U_*=l_c(Y_L)$, the smallest positive left endpoint.
+It was selected even if the last level is incomplete.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[gray] (0,0)--(13.7,0);
+\draw[link,line width=2pt] (1.4,.6)--(9.1,.6) (4.5,1.18)--(12.3,1.18);
+\foreach \x/\y/\lab in {1.4/.6/l_c(Y_i),9.1/.6/u_c(Y_i),4.5/1.18/l_c(2Y_i),12.3/1.18/u_c(2Y_i)}{
+ \draw[gray,dotted](\x,\y)--(\x,0);
+ \node[below] at (\x,0) {$\lab$};
+ \filldraw[draw=link,fill=white,thick] (\x,\y) circle (2pt);
+}
+
+\fill[link](1.4,.6) circle (3pt) (12.3,1.18) circle (3pt);
+\end{tikzpicture}
+
+\small Two positive parameters at one level for $k=1$.
+Only the two filled endpoints are used.
+\end{center}
+
+For $D$ use $\ell$ positive parameters $Z_i$ with $Z_{i+1}=Z_i/256$.
+Consecutive intervals are separated because
+\[
+ u_f(Z_{i+1})<Z_i/(32\sqrt a)<l_f(Z_i).
+\]
+The first interval depends on parity.
+
+\paragraph{Odd $n$ and $k=1$.}
+Choose $Z_1$ so that $u_f(Z_1)=U_*$. This is possible by
+\eqref{bounds} and continuity between $\sqrt a\,U_*/8$ and
+$\sqrt a\,U_*$, both below $a/1000$.
+The first point of $D$ thus shares the selected $A$ point at $U_*$
+with a point of $C$. For $i>1$ add $l_f(Z_i)$ to $A$.
+These parameters are strictly below $U_*$, so they avoid every closed
+interval for $C$.
+
+\paragraph{All other cases.}
+Take $Z_1=\sqrt a\,Y_L/256$. Add $l_f(Z_i)$ to $A$ for each $i$.
+If $k=2$ add also the upper root for each $i$, omitting only
+$u_f(Z_1)$ when $n$ is odd. All these intervals end below
+$Y_L/32$, so none meets any closed interval for $C$.
+
+In both cases $|A|=ks_0-h$. Each $A$ point belongs only to its
+designated intervals, always at an endpoint. This specifies all
+distances equal to one between $A$ and $C\cup D$. All remaining
+distances between these groups are strictly less than one.
+
+\newpage
+\subsection*{The graph and its minimum separation}
+
+All half-angle parameters used for $A,C,D$ have absolute value below
+$1/500$ by \eqref{bounds} and $12Y_1/a=12/10000$.
+The two columns of $B$ have angles within $1/200$ of $0,\pi$.
+The five groups $A,C,D$ and the two columns thus lie within
+$1/100$ of $g e_1,e_3/2,-e_3/2,e_4/2,-e_4/2$, respectively,
+for large $n$. Indeed angular displacements are at most $1/200$
+and the radius and centre errors tend to zero.
+So these groups are uniformly separated, distances within each
+are below one, and all distances from $B$ to $C\cup D$ are below one.
+The two complete joins, the matching within $B$ and the designated
+contacts exhaust the edges. The first block spans $\R^4$ affinely.
+
+For $k=1$, distinct points in $A$ have disjoint nonempty sets of
+neighbours in $C\cup D$. Points within $C$ have different unique
+neighbours in $A$, and likewise within $D$. Points of $B$ have
+different mates. Across blocks each vertex sees its whole opposite
+side, whereas a vertex of the other block sees at most one point
+there. Opposite sides of a block are completely joined.
+This proves stiffness.
+
+For $k=2$ every vertex sees its whole opposite side, spanning a plane,
+and a further point off that plane. Indeed each assigned neighbour
+of an $A$ point has nonzero second coordinate. A $B$ point sees
+its mate off $P$. Each point of $C$ or $D$ sees at least one $A$
+point. Both affine planes of the second pair meet $P$ only at $H e_1$,
+as their third and fourth coordinates show, and $H<r$.
+
+Give $A$ colour one, $C,D$ colours two and three, respectively,
+and the two columns of $B$ colours two and three. There are triangles
+as before. The two complete joins contribute all but $O(n)$ edges, so
+\[
+ e(X)=[u_*(1-t_*-u_*)+\eta(t_*-\eta)]n^2+O(n)
+     =G_k(\lambda)n^2+O(n).
+\]
+
+\paragraph{The smallest gap.}
+We show $\rho=\Theta(Z_\ell)$.
+Within each of $A,C,D$, chord length is comparable to the absolute
+difference in half-angle tangents, since the parameters are small.
+The $C$ parameters differ by at least $Y_L/2$ and the $D$ parameters
+by at least $Z_\ell$. The last two $D$ parameters differ by $255 Z_\ell$.
+Within a column of $B$ the spacing is of order $1/n$.
+
+For $A$ parameters coming from $C$, opposite signs or different
+levels give a gap of at least $(1/12-1/16)Y_L$.
+For the same sign at the same level a lower and an upper root are
+separated by at least $Y_L$ by \eqref{bounds}. Among the parameters
+from $D$ the gap is at least $(1/18-1/32)Z_\ell/\sqrt a$ by the
+separation of consecutive intervals and the lower bound on their lengths
+in \eqref{bounds}. Newly added parameters from $D$ are below $Y_L/32$
+in the unshared case and below $Z_1/(32\sqrt a)<U_*/32$ in the shared
+case. This separates them from all earlier $C$ choices by at least a
+constant times $Y_L$.
+
+Since $Z_1=\Theta(\sqrt a\,Y_L)$, these estimates give the claimed
+order for $\rho$. Using $a=\Theta(n^{-2})$ and $L=\lceil km/4\rceil$,
+\[
+ \log(1/\rho)=L\log(256/a)+O(n)
+           =2L\log n+O(n)=\lambda n\log n+O(n).
+\]
+This proves Theorem~\ref{thm}.\hfill$\square$
+
+\newpage
+\section{A prescribed minimum separation}
+
+For a fixed sequence of thresholds $0<r_n<1$, let $E_k(n,r_n)$ be
+the maximum number of diameter pairs under condition $k$ and
+$\rho\ge r_n$, whenever such sets exist.
+
+\begin{theorem}\label{threshold}
+Suppose $\log(1/r_n)/(n\log n)\to\lambda>0$.
+Then $E_k(n,r_n)$ exists for all sufficiently large $n$ and
+\[
+ \lim_{n\to\infty} E_k(n,r_n)/n^2=G_k(\lambda).
+\]
+In particular one may prescribe $r_n=n^{-\lambda n}$ exactly.
+The conclusion also holds for $\lambda=0$ provided
+$\log(1/r_n)/(n\log n)\to0$ and $r_n\le c/n$ eventually,
+where $c$ is the constant in Theorem~\ref{thm}.
+\end{theorem}
+
+\begin{proof}
+For $\lambda>0$ take $0<\lambda'<\min(\lambda,b_k/2)$.
+The examples of Theorem~\ref{thm} for $\lambda'$ satisfy the
+prescribed threshold eventually. The edge count takes only finitely
+many integer values, so the maximum exists, and the lower limit
+is at least $G_k(\lambda')$. Let $\lambda'$ increase to
+$\min(\lambda,b_k/2)$ and use continuity. For $\lambda=0$
+use Section~\ref{sec:linear} directly. In either case the upper
+bound follows by applying Theorem~\ref{thm} to maximisers.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\a/\pos/\num in {0/8/4.0/1,8/6/4.869565/2}{
+ \begin{scope}[shift={(\x+1,0)}]
+ \draw[->](0,0)--(6.4,0) node[right] {$\lambda$};
+ \draw[->](0,0)--(0,3.75) node[above] {$G_{\num}(\lambda)$};
+ \draw[dashed,gray](0,3)--(\pos,3)--(\pos,0);
+ \draw[link,very thick](0,.52) .. controls ({\pos/3},{.52+2*2.48/3}) and ({2*\pos/3},3) .. (\pos,3);
+ \draw[link,very thick](\pos,3)--(5.6,3);
+ \fill[link](0,.52) circle(1.65pt) (\pos,3) circle(1.65pt);
+ \node[left] at (0,.52) {$1/\a$};
+ \node[below] at (0,0) {$0$};
+ \draw (5.6,.05)--(5.6,-.05) node[below] {$0.1$};
+ \end{scope}
+}
+\node[left] at (1,3) {$1/7$};
+\node[left] at (9,3) {$4/23$};
+\node[below] at (5,0) {$1/14$};
+\node[below] at (13.869565,0) {$2/23$};
+\end{tikzpicture}
+
+\small Leading coefficients under a prescribed separation.
+The horizontal scales agree. Each vertical axis shows its own range.
+\end{center}
+
+The extra condition at zero matters. Section~\ref{sec:block} shows
+that if $nr_n\to\infty$, positive limiting density is impossible.
+No optimal linear term in the edge count is asserted here.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{D} A. Dochtermann,
+\href{https://arxiv.org/abs/math/0605275v4}{Hom complexes and homotopy theory in the category of graphs},
+arXiv:math/0605275v4 (2008).
+\bibitem{K} A. Kupavskii,
+\href{https://doi.org/10.1007/s00454-014-9581-x}{Diameter graphs in $\R^4$},
+\emph{Discrete Comput. Geom.} \textbf{51} (2014), 842--858.
+\bibitem{L} S. Li,
+\href{https://github.com/SatoriYoukai/borsuk-critical-diameter-graphs/blob/da5a76307ac5effe924c8b568d0ac383bfba096d/main.pdf}{Neighbourhoods and edge counts in critical diameter graphs},
+companion paper (2026).
+\bibitem{M} S. Li,
+\href{https://github.com/SatoriYoukai/borsuk-critical-diameter-graphs/blob/da5a76307ac5effe924c8b568d0ac383bfba096d/density.pdf}{Sharp leading coefficients for two classes of diameter graphs in four dimensions},
+companion paper (2026).
+\bibitem{PRV} J. Pach, R. Radoi\v{c}i\'c and J. Vondr\'ak,
+\href{https://doi.org/10.1016/j.ejc.2006.05.007}{On the diameter of separated point sets with many nearly equal distances},
+\emph{European J. Combin.} \textbf{27} (2006), 1321--1332.
+\bibitem{S} K. J. Swanepoel,
+\href{https://arxiv.org/abs/0707.0213v1}{Unit distances and diameters in Euclidean spaces},
+arXiv:0707.0213v1 (2007).
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Imposing both neighbourhood conditions}\label{app:both}
+
+If we require both conditions at once, the sharp curve is still $G_1$.
+The upper bound follows from stiffness alone. For $0<\lambda\le b_1/2$
+use Section~\ref{sec:positive} with $k=1$. The argument there for
+affine dimension applies unchanged. Each point sees a whole opposite
+circle side and at least one point outside its plane, including when
+two points share a contact. Theorem~\ref{threshold} therefore applies
+for positive parameters by the same limiting argument.
+
+At zero the stiff examples of Section~\ref{sec:linear} have vertices of
+degree two. We replace them here to obtain both conditions with
+$e(X)=n^2/8+O(n)$ and $\rho\ge c'/n$ for an absolute $c'>0$.
+This also gives Theorem~\ref{threshold} at zero with $c'$ in place of $c$.
+The examples in this appendix have chromatic number four at zero.
+
+\paragraph{One block and four additional points.}
+Let $m$ be nearest to $n/4$, and let $\epsilon=0$ for odd $n$,
+$\epsilon=1$ for even $n$. Use the basis and the circles of
+Section~\ref{sec:linear}, with $2M=n-2m-3-\epsilon$ and
+$\beta=\tau/M$. Write $v(\phi)=e_4\cos\phi+e_3\sin\phi$.
+As before, the columns of $B$ are $s v(\phi_j)$ and
+$s v(\phi_j+\pi-2\beta)$, with $\phi_j=6j\beta$ for $0\le j<M$.
+Now take
+\[
+ \omega=\arcsin(1/(2r)),\quad \gamma=\omega/(m-1),\qquad
+ A=\{r u(-\omega+2i\gamma):0\le i<m\}.
+\]
+The two endpoints form the unique edge in $A$. All cross pairs
+are edges and the matching within $B$ is unchanged.
+
+For $\sigma=\pm1$ put
+\[
+ \psi_\sigma=\phi_{M-1}/2-\beta+\sigma\pi/2,\quad
+ \eta_\sigma=\phi_{M-1}/2-\sigma\beta,\quad
+ v_\sigma=v(\psi_\sigma),\quad w_\sigma=v'(\psi_\sigma).
+\]
+Take four points $D_\sigma^\pm=p_\sigma e_1+d v_\sigma\pm h_\sigma w_\sigma$
+with $d=.3$. We choose their coordinates so that each has its
+own neighbour in $B$. Put $T(l)=\sqrt{s^2-l^2-2rl\cos\gamma}$.
+For a small constant $l_0>0$ require $p=p_\sigma,h=h_\sigma$ to satisfy
+\begin{equation}\label{app:system}
+ \begin{aligned}
+ p^2+d^2+h^2+s^2+2s(d\sin\eta_\sigma+h\cos\eta_\sigma)&=1,\\
+ (p+l_0)^2+(T(l_0)+d)^2+h^2&=1 .
+ \end{aligned}
+\end{equation}
+At $l_0=\beta=\gamma=\eta_\sigma=0$ the solution
+$(\sqrt{.27},.3)$ has Jacobian determinant $-2p\ne0$ in $(p,h)$.
+The implicit function theorem gives nearby positive solutions for
+all sufficiently small parameters.
+
+In the first column consider the scalar product of $D_\sigma^\pm$
+with $v(\phi)$, namely $d\cos(\phi-\psi_\sigma)\pm h\sin(\phi-\psi_\sigma)$.
+Its derivative has sign $\sigma$ throughout the column when $\tau$
+is small, and the opposite sign on the second column. For $\sigma=+1$
+the minima occur at the first point of the first column and the last
+of the second. For $\sigma=-1$ the ends are reversed. At these two
+ends the cosines are both $-\sin\eta_\sigma$ and the sines have
+opposite signs and magnitude $\cos\eta_\sigma$. Thus the minimum
+over both columns is $-d\sin\eta_\sigma-h\cos\eta_\sigma$ and
+changing the superscript switches the winning column.
+By \eqref{app:system} these four distinct contacts are the only unit
+distances from $D$ to $B$, all others being smaller.
+
+\newpage
+\paragraph{Neighbours along the arc.}
+Assign alternating signs to the $m-1$ gaps between consecutive points
+of $A$. If $\epsilon=1$, assign also the opposite sign to the first gap.
+For each gap of mid-angle $\theta$ and each assigned sign $\sigma$,
+place a point $y=-l u(\theta)-T(l)v_\sigma$ in $C$. To make it see both
+$D_\sigma^\pm$ we need, with the corresponding $p,h$,
+\[
+ F(\theta,l)=l^2+2pl\cos\theta+p^2+(T(l)+d)^2+h^2-1=0.
+\]
+We have $F(0,l_0)=0$ by \eqref{app:system}. For $0\le l\le l_0$,
+\[
+ \tfrac12 F_l=p\cos\theta-r\cos\gamma-d(l+r\cos\gamma)/T(l).
+\]
+
+Substitution at the limiting parameters gives $-5<F_l<-1$ uniformly
+for $0\le\cos\theta\le1$, with strict margins, so these bounds persist.
+Thus $F(\theta,0)=F(0,0)\ge l_0$ and $F(\theta,l_0)\le0$.
+Choose a root, necessarily with $l_0/5\le l\le l_0$.
+For each angle $\alpha$ represented in $A$ we have
+\[
+ |y-r u(\alpha)|^2=1+2rl\big(\cos(\alpha-\theta)-\cos\gamma\big).
+\]
+Exactly the two gap endpoints are at distance one, the rest closer.
+We now have $m-1+\epsilon$ points in $C$, giving $n$ in total.
+
+\paragraph{Remaining distances.}
+Fix $l_0$ sufficiently small, then $\tau$ sufficiently small,
+then take $n$ sufficiently large. Now
+$|y|^2=s^2-2rl\cos\gamma<1/4$ since $s\to1/2$ and $l\ge l_0/5$.
+Thus $C$ is independent. For the other strict inequalities we use
+continuity as the small parameters tend to zero. The $C$ points
+approach $-\sigma e_3/2$ and the corresponding $D$ points approach
+$\sqrt{.27}\,e_1+\sigma .3e_3\pm .3e_4$.
+The limiting squared distances within $D$, from $C$ to opposite-sign
+$D$, and from $C$ to $B$ are at most
+$.72$, $.27+.2^2+.3^2$, and $1/2$, respectively.
+As $\cos\alpha\ge\cos\omega>.8$, the limiting upper bound from $A$
+to $D$ in squared distance is
+$.75+.27+.18-2(\sqrt3/2)\sqrt{.27}\cdot .8<1$.
+This accounts for all pairs.
+
+After the choices above the four groups are separated by their
+$P$-projection lengths $r,0,l,p_\sigma$, using $l\ge l_0/5$.
+Within $D$ and between opposite signs of $C$ there is fixed positive
+separation. Within either $A$ or $B$ the angular gaps are at least
+a constant times $1/n$. Within one sign of $C$, distinct mid-angles
+differ by at least $2\gamma$, and the $P$-projections have distance
+at least $(l_0/5)|u(\theta)-u(\theta')|$. Hence $\rho\ge c'/n$.
+
+\paragraph{Both neighbourhood conditions.}
+Each vertex of $A$ or $B$ sees the whole opposite side and a
+point outside its plane, in $C$ or $B$ respectively.
+For $y\in C$, the two gap endpoints and the pair $D_\sigma^\pm$
+span three dimensions. The pair differences are in $P$ and along
+$w_\sigma$, while the cross difference has nonzero $v_\sigma$
+component. Each point of $D$ sees at least three points of $C$
+of its sign in $P+\R v_\sigma$. They are noncollinear, being on
+a unit sphere. Its $B$ neighbour lies outside that space since
+its $w_\sigma$ component is nonzero. All neighbourhoods therefore
+have affine dimension at least three.
+
+Within $A$, interior points have distinct pairs of incident gaps.
+Each gap retains its original marked point of $C$, even if a second
+one was added. Each endpoint sees the other endpoint and misses
+at least one gap incident to any given interior point.
+Within $B$ the mates are distinct, within $C$ the four-element
+neighbourhoods are distinguished by gap and sign, and the four
+$D$ points have different unique $B$ neighbours.
+This proves incomparability within groups.
+
+Across groups, $A,B$ are completely joined.
+Each $C$ point sees two $D$ points, whereas any vertex outside $C$
+sees at most one $D$ point and has degree greater than four.
+Each $D$ point sees linearly many $C$ points and just one $B$ point.
+Each $A$ or $B$ point sees at most three $C$ points and all of $B$
+or $A$ respectively. Hence the graph is stiff.
+
+Finally $e(X)=2mM+O(n)=n^2/8+O(n)$.
+The $A$ endpoints and any matched pair of $B$ form a four-clique.
+Give the last point of $A$ colour two, the other $A$ points and $D$
+colour one, the columns of $B$ colours three and four, and $C$ colour
+three. Thus four colours suffice.\hfill$\square$
+\end{document}
