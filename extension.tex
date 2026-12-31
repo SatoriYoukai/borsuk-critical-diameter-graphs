@@ -1,0 +1,700 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,tikz}
+\definecolor{link}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={Extending four-dimensional diameter graphs without changing the chromatic number},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\conv}{\operatorname{conv}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}Extending four-dimensional diameter graphs\\without changing the chromatic number}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the proofs and constructions, wrote the paper and
+verification program and conducted the internal reviews. There has been no independent
+human verification. We make no priority claim.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+When can we add points to a finite set of diameter one in four dimensions
+so that every point has at least two diametrical partners? For a connected
+diameter graph the only obstructions occur at leaves. Whenever the extension
+is possible, we can make every neighbourhood affinely span the entire space
+and extend every proper colouring. The construction places a fixed
+bipartite graph along each edge of an edge cover. Using just six copies
+in a separate construction, we show that the maximum number of edges
+under the affine spanning condition is $n^2/7+O(n)$.
+\end{abstract}
+
+\section{Which sets admit an extension?}
+
+Let $X\subset\R^4$ be a finite set of diameter one. Its diameter graph
+$G(X)$ joins \emph{all} pairs at distance one. Write $N(p)$ for the
+open neighbourhood of $p$ and put
+\[
+   K(X)=\bigcap_{p\in X}\overline B(p,1).
+\]
+A set is \emph{tight} if deleting any one of its balls strictly enlarges
+the intersection. A \emph{module} is a set of vertices to which each
+outside vertex is adjacent either everywhere or nowhere.
+
+\begin{theorem}\label{extension}
+Suppose $G=G(X)$ is connected. The following are equivalent.
+\begin{enumerate}
+\item[(i)] There is a finite $Y\supseteq X$ of diameter one with $G(Y)$ of minimum degree at least two.
+\item[(ii)] $X$ is tight.
+\item[(iii)] For each leaf $q$ with unique neighbour $p$,
+\[
+       q-p\notin\cone\{x-p:x\in N(p)\setminus\{q\}\}.
+\]
+The cone consists of all nonnegative linear combinations, including zero.
+\end{enumerate}
+If these hold, let $F$ be any set of edges covering all vertices of $G$
+and let $\eta>0$. One can add exactly $44|F|$ points within distance $\eta$
+of $X$, gaining exactly $131|F|$ edges, so that $Y$ still has diameter one,
+$H=G(Y)$ is connected and
+\begin{itemize}
+\item $G$ is an induced subgraph and a retract of $H$,
+\item every open neighbourhood in $H$ affinely spans $\R^4$,
+\item $N_H(u)\not\subseteq N_H(v)$ for all distinct $u,v$, and every
+proper module has size at most one.
+\end{itemize}
+\end{theorem}
+
+In particular, minimum degree two in $G$ suffices. A retraction is an
+edge-preserving map $H\to G$ fixing $G$ pointwise. Every colouring
+of $G$ pulls back to $H$, and restriction works in the other direction.
+Thus $\chi(H)=\chi(G)$.
+
+\newpage
+\section{The obstruction at a leaf}
+
+Kupitz, Martini and Perles \cite[Definitions 5.1--5.2 and Theorem 5.2(b)]{K}
+use tightness in three dimensions and show that a point incident with
+two diameters gives an essential ball. Their definition assumes
+circumradius less than one, automatic here by considering the centroid.
+See also their proof of Lemma 6.1 on pp.~43--45.
+
+The cone test for a redundant ball already follows in any dimension
+from Bezdek et al.~\cite[Lemma 5.6 and its proof]{B}. Indeed, for an
+edge $pq$ the finite set $X\setminus\{q\}$ has circumradius below one
+and lies in the closed unit ball about $p$. The ball about $q$ is redundant
+exactly when every unit ball containing that set contains $q$.
+On the unit sphere about $p$ this tests membership in the spherical
+convex hull of the remaining contacts, equivalently membership of $q-p$
+in their cone based at $p$. With no remaining contacts the ball is
+essential by a small displacement of $p$ away from $q$. The estimate
+below also determines the only possible contact in the redundant case.
+
+\paragraph{A ball that cannot contribute another contact.}
+Choose an ordered edge $pq$, translate $p$ to zero and put $d=q$.
+For each other neighbour of $p$ write
+\[
+ x_i=\alpha_i d+u_i,\qquad u_i\perp d,\qquad 1/2\le\alpha_i<1 .
+\]
+The bounds follow from $|x_i|=1$, $|x_i-d|\le1$ and $x_i\ne d$.
+If $d=\sum a_i x_i$ with $a_i\ge0$, then
+$1=\sum a_i\alpha_i<\sum a_i$. For any $y\in K(X\setminus\{q\})$,
+we have $2x_i\cdot y\ge |y|^2$, so
+\[
+        |y-d|^2\le 1-\Big(\sum a_i-1\Big)|y|^2.
+\]
+Thus the ball about $q$ is redundant, and $p$ is the only possible
+neighbour of $q$ in \emph{any} diameter-one extension. In particular,
+$q$ was already a leaf. This proves both (i)$\Rightarrow$(iii) and
+(ii)$\Rightarrow$(iii).
+
+Assume (iii) from now on. No ordered edge can have such a representation.
+Equivalently $0\notin\conv\{u_i\}$, since any convex combination with
+zero projection has strictly positive $d$-component and can be rescaled.
+There is a unit vector $A\perp d$ with $A\cdot u_i>0$ for all $i$.
+Take the direction of the nearest point of the convex hull to zero,
+or any unit tangent if the family is empty. For small $\delta>0$ the
+point $\delta A$ has squared distance $1+\delta^2$ to $q$ and
+$1-2\delta A\cdot u_i+\delta^2<1$ to each $x_i$. All other constraints
+remain strict by finiteness. Each $q$ has a neighbour, proving (ii).
+
+\paragraph{Example.}
+Take $p=0$, $q=e_4$ and $x_\pm=(\sqrt3\, e_4\pm e_1)/2$.
+The points $p,x_+,x_-$ form a unit triangle, and $|q-x_\pm|^2=2-\sqrt3$.
+The leaf $q=(x_++x_-)/\sqrt3$ can never gain a neighbour.
+On deleting $x_-$, both leaves of the remaining path satisfy (iii).
+
+\subsection*{Two orthogonal directions at an edge}
+
+We need unit vectors $A,B\in d^\perp$ with $A\perp B$, pointing strictly
+towards all other neighbours at $p,q$, respectively. If either end is a
+leaf, find the direction at the other end as above and complete the pair.
+Otherwise write the other neighbours of $q$ as
+$(1-\beta_j)d+v_j$, with $v_j\perp d$ and $1/2\le\beta_j<1$.
+Each cross distance is at most one, even for a shared neighbour. Expanding gives
+\[
+      u_i\cdot v_j\ \ge\ (1-\alpha_i)(1-\beta_j)>0.
+\]
+Fix $u_1$, set $w_j=v_j/(u_1\cdot v_j)$ and choose a unit
+$h\perp d,u_1$. Take $w_*$ maximising $h\cdot w_j$. For small $\delta>0$ put
+\[
+       A'=w_*+\delta h,\qquad B'=(h\cdot A')u_1-h .
+\]
+Then $u_1\cdot A'=1$, so $A'\perp B'$. We have $A'\cdot u_i>0$ by
+continuity and $B'\cdot w_j\ge\delta$. Normalise to get $A,B$.
+
+\newpage
+\section{A bipartite graph with independent incidence equations}
+
+We now construct a graph that can be placed in two small clusters, one
+at each end of a given edge. The clusters will point in the two directions
+found above. First we need a regular point of a system of equations.
+
+Temporarily use $X,Y$ for individual four-dimensional labels from the $24$-cell and its dual. Each sign
+below takes the values $\pm1$ independently. Form a bipartite graph with
+\[
+ \begin{array}{ll}
+ \text{left labels} & X=\sigma_i e_i+\sigma_j e_j,\quad i<j,\\
+ \text{right labels} & Y=2\sigma_i e_i\quad\text{or}\quad
+                     Y=(\sigma_1,\sigma_2,\sigma_3,\sigma_4).
+ \end{array}
+\]
+Call the two types on the right \emph{axes} and \emph{signs}. Join $X$ to
+$Y$ if $X\cdot Y=2$, the maximum possible value. Delete the right labels
+$-2e_1$ and $(1,-1,-1,-1)$ to obtain the graph $D$. The full coordinates $X,Y/2$ are also listed
+by Brysiewicz and Sinn \cite[Appendix A.1, Listing 1]{Q}. The deletions
+are facets 20 and 4 in their order, counting from one.
+
+\paragraph{Neighbourhoods.}
+Before deletion every neighbourhood is an octahedron. At $X$, the two
+axes are opposite about $X$. The four signs extending its entries
+pair off by reversing both remaining signs. The three directions
+$\sigma_i e_i-\sigma_j e_j$, $e_k+e_l$, $e_k-e_l$ are independent,
+where $k,l$ are the remaining indices. At an axis $Y$ the neighbours
+are $Y/2$ plus or minus each of the other three basis vectors.
+At a sign $Y$ take any two of its four entries, setting the others to
+zero. Complementary pairs give opposite points about $Y/2$.
+After removing the coordinate signs the three directions are
+$(1,1,-1,-1)$ and the two obtained by swapping the second entry with
+the third or fourth. They are orthogonal. Any five vertices of any
+of these octahedra still span its three-dimensional affine hull.
+
+The deleted labels have disjoint neighbourhoods by the first sign.
+Thus $D$ has $24+22=46$ vertices, $22\cdot6=132$ edges, twelve
+vertices of degree five and the rest of degree six. The remaining axes on different
+coordinates have common neighbours, every left vertex sees an axis and
+every sign sees a left vertex. Hence $D$ is connected.
+
+Two distinct vertices have at most three common neighbours. Left labels
+with equal, overlapping or disjoint supports share at most one axis,
+one axis and two signs, or one sign, respectively. Two axes share at
+most one left label. An axis and a sign allow at most three choices of
+the other index. Two distinct signs agree in at most three positions,
+giving at most $\binom32$ choices. Opposite parts have no common neighbour.
+
+\subsection*{Why delete those two labels?}
+
+Treat the four entries of each retained label as independent variables.
+We claim that the $132$ rows of the Jacobian of the edge equations
+$X\cdot Y-2=0$ are independent at the displayed labels.
+Extend a row relation by giving weight zero to each deleted edge.
+At each vertex the weighted sum of its neighbours is zero, by looking
+at its four columns. Taking the inner product with its own label shows
+that the weights sum to zero. Subtract the octahedron centre from each
+neighbour. Independence of the three directions gives equal weights on
+opposite members of each pair. The three pair weights sum to zero.
+
+At $X$ the two axis weights agree. At an axis, reversing the sign of the
+other coordinate of $X$ leaves the weight unchanged. Thus only a weight
+$a_{ij}=a_{ji}$ per index pair remains on the axis edges. Deletion gives
+$a_{1j}=0$. At the axes $\sum_{j\ne i}a_{ij}=0$, so $a_{23},a_{24},a_{34}$
+sum to zero in pairs. All vanish.
+
+\newpage
+\paragraph{Edges at signs.}
+Fix a partition $ij\mid kl$ of the four indices. At a sign $Y$ the edges to
+the left labels on $ij$ and $kl$ have the same weight. At the first of
+those labels one can reverse both remaining signs without changing the
+weight. At the second one can reverse the other pair. Thus the weight
+depends only on $s=\sigma_i\sigma_j$ and $t=\sigma_k\sigma_l$.
+Write it as $b(s,t)$. At the left label on $ij$, the axis weight
+is zero, leaving $b(s,1)+b(s,-1)=0$. Likewise
+$b(1,t)+b(-1,t)=0$. Hence $b(s,t)=cst$. The deleted sign has
+weight zero for this partition, so $c=0$. This works for each partition
+and proves the claim.
+
+For the underlying matrix see Rastanawi, Sinn and Ziegler
+\cite[Lemma 3.11 and Proposition 5.8]{R}, with vertex $X$ and facet
+normal $Y/2$. They report rank $140$ for the full $144$-row system
+at the regular $24$-cell and rank $144$ in certain nonregular families.
+The four rows removed in their proof of Theorem 5.7 concern two facets
+with common vertices. Our two deleted facets are disjoint. We use
+the indicated $132$ rows at the regular labels. The accompanying
+\texttt{verify\_extension.py} also checks the rank modulo $101$.
+
+\section{Turning incidences into exact diameters}
+
+We show how to place $D$ on a prescribed unit edge $pq$. We will put
+\[
+     X_*=(-1,1,0,0)\ \text{at }p,\qquad
+     Y_*=(-1,1,1,1)\ \text{at }q.
+\]
+All other left vertices will approach $p$, and all other right vertices
+will approach $q$. We first solve the distance equations, then choose
+a free linear map to control directions and affine dimensions.
+
+Write $X=(x,X')$, $Y=(y,Y')$. These labels now denote variable
+coordinates, initially at the values of Section~3. Put
+\[
+ \begin{array}{lll}
+ D_X=1+3x/4, & u_X=X'/D_X, & s_X=x/D_X,\\
+ F_Y=y+3/2,  & v_Y=-Y'/F_Y, & t_Y=-2/F_Y.
+ \end{array}
+\]
+The denominators start at least $1/4$ and $1/2$ respectively, and
+\[
+ s_X+t_Y-u_X\cdot v_Y=(X\cdot Y-2)/(D_X F_Y).
+\]
+For an invertible real $3\times3$ matrix $T$ take
+\[
+ U_X=T u_X,\quad V_Y=T^{-\mathsf T}v_Y,\qquad
+ S_X=s_X-|U_X|^2/2,\quad W_Y=t_Y-|V_Y|^2/2 .
+\]
+Place points in $\R^3\oplus\R$ at
+\[
+ l_X=(\varepsilon U_X,1/2+\varepsilon^2 S_X),\qquad
+ r_Y=(\varepsilon V_Y,-1/2-\varepsilon^2 W_Y).
+\]
+The quadratic terms cancel the individual squared norms. Precisely,
+\begin{equation}\label{dist}
+ \frac{|l_X-r_Y|^2-1}{2\varepsilon^2}
+     =\frac{X\cdot Y-2}{D_X F_Y}
+       +\frac{\varepsilon^2}{2}(S_X+W_Y)^2.
+\end{equation}
+
+For the $132$ edges set the right side equal to zero. At $\varepsilon=0$
+the initial labels solve these smooth equations. Their Jacobian in the
+$184$ entries is the matrix of Section~3 with rows divided by $D_XF_Y$.
+Fix all variables outside an invertible $132$-column minor. The implicit
+function theorem gives smooth solutions for small $\varepsilon$. For
+$\varepsilon>0$ small all prescribed distances are exactly one.
+For every other cross pair the right side stays negative. Distances
+within a part tend to zero.
+
+\newpage
+\section{Directions and affine dimension}
+
+At the initial labels the $u_X$ are pairwise distinct. For $x=-1,0,1$
+their lengths are $4,\sqrt2,4/7$, and labels with the same $x$ have
+distinct tails. The corresponding lengths for $v_Y$ at $y=-1,0,1,2$
+are $2\sqrt3,4/3,2\sqrt3/5,0$. Thus for any fixed invertible $T$ the
+points of each part are distinct for sufficiently small $\varepsilon>0$.
+
+\paragraph{Steering the two clusters.}
+In $\R^3$ take the orthogonal unit vectors
+\[
+        n_1=(-2,1,1)/\sqrt6,\qquad n_2=(1,1,1)/\sqrt3.
+\]
+Among the initial $u_X$, the point $u_{X_*}=(4,0,0)$ uniquely minimises
+the inner product with $n_1$. This follows by checking the signed
+coordinate vectors of length four, since all other lengths are below
+$8/\sqrt6$. Likewise $v_{Y_*}=(-2,-2,-2)$ uniquely minimises the
+inner product with $n_2$. It has maximal length and points along $-n_2$.
+
+Stretch by $L,L^{-1},1$ on $n_1,n_2$ and their orthogonal complement,
+respectively. For large $L$ all nonzero initial differences
+\[
+           T(u_X-u_{X_*}),\qquad T^{-\mathsf T}(v_Y-v_{Y_*})
+\]
+point arbitrarily close to $n_1,n_2$, respectively. We may fix a finite
+$L$ and still perturb $T$ in an open set. After solving the equations,
+rotate $l_{X_*}-r_{Y_*}$ to $e_4$ by a rotation tending to the identity,
+then send $e_4,n_1,n_2$ to $p-q,A,B$ by a fixed orthogonal map and
+translate $l_{X_*}$ to $p$. Here $\R^3$ is the horizontal subspace.
+The other endpoint lands at $q$. The displacements from the respective
+endpoints divided by $\varepsilon$ tend to the fixed orthogonal images of
+the displayed differences. All limits are nonzero and perpendicular to
+$p-q$, with directions arbitrarily close to $A,B$, respectively.
+
+\paragraph{Four affinely independent points in three dimensions.}
+The neighbours of any right vertex include four affinely independent
+left labels $X_i$ by Section~3. They stay affinely independent under
+$X\mapsto u_X$. Indeed, fix their common neighbour $Y$.
+A dependence among their images would give, after clearing denominators,
+\[
+ \sum_i\lambda_i X'_i=0,\qquad \sum_i\lambda_i D_{X_i}=0
+\]
+with some $\lambda_i\ne0$. The incidence equations imply
+$y\sum_i\lambda_i x_i=2\sum_i\lambda_i$, so $F_Y\ne0$ forces both
+sums to vanish. This contradicts affine independence. For the other
+part the corresponding equations are
+$\sum_i\lambda_i Y'_i=0$, $\sum_i\lambda_i F_{Y_i}=0$ and
+$x\sum_i\lambda_i y_i=2\sum_i\lambda_i$. Now use $D_X\ne0$.
+
+\paragraph{A fifth point.}
+Take four affinely independent points $w_1,\dots,w_4$ in $\R^3$ and any
+distinct fifth point $w_5$. Let $\lambda$ give their unique affine
+dependence up to scale. The lifts $(Sw_i,|Sw_i|^2)$ are affinely
+independent for an open dense set of invertible matrices $S$.
+Indeed, the required condition is
+\[
+ 0\ne\sum_i\lambda_i |Sw_i|^2
+   =\operatorname{tr}(SMS^{\mathsf T}),\qquad
+ M=\sum_i\lambda_i w_i w_i^{\mathsf T}.
+\]
+Translation leaves $M$ unchanged and invertible linear maps act by
+congruence. Sending the first four points to $0,e_1,e_2,e_3$ and
+the fifth to $b$ gives $\lambda_5(bb^{\mathsf T}-\operatorname{diag}b)$.
+Here $\lambda_5\ne0$, and the matrix could vanish only for $b=0$ or a
+basis vector. Thus $M\ne0$, and the trace polynomial is nonzero since
+one row of $S$ alone can detect its quadratic form. Its zero set has
+empty interior.
+
+\newpage
+\paragraph{All neighbourhoods at once.}
+In each neighbourhood choose four affinely independent images and a fifth
+point. Apply the preceding argument with $S=T$ for the $u_X$ and
+$S=T^{-\mathsf T}$ for the $v_Y$. The inverse transpose is a homeomorphism
+on the invertible matrices. Thus the finitely many open dense conditions
+can be met simultaneously in the open set giving the required directions.
+
+Fix such a $T$. Before the rigid motion subtract the constant height
+on each part and divide horizontal coordinates by $\varepsilon$ and
+height by $\varepsilon^2$. The limits on the two parts are
+\[
+        (U_X,s_X-|U_X|^2/2),\qquad (V_Y,-t_Y+|V_Y|^2/2),
+\]
+evaluated at the initial labels. In any one neighbourhood
+$s_X+t_Y=U_X\cdot V_Y$ with one label fixed. Thus the height is an
+affine function of the horizontal coordinates plus a nonzero multiple
+of their squared norm. The five limit points are affinely independent.
+This persists for small positive $\varepsilon$, and the rescaling on
+each part is invertible. The rigid motion preserves the conclusion.
+
+\section{Attaching several copies at once}
+
+Assume (iii). For any $F\subseteq E(G)$ choose the directions of
+Section~2 independently at each edge. For every copy of $D$, choose $T$ so the
+limiting displacements keep all strict inner product signs there. Use
+a common small $\varepsilon>0$. Every vertex now has the form
+$a+\varepsilon h_a+o(\varepsilon)$ with base $a$ an old vertex.
+The vector denotes the displacement coefficient for that particular
+vertex. It is zero for old vertices. For new vertices it is nonzero,
+orthogonal to the chosen edge and has strictly positive inner product
+with every other edge directed out of $a$.
+
+Two new points from different copies at the same base have different
+first-order displacements, since only one is perpendicular to the
+first chosen edge. Distinct bases stay separated. Coincident or
+nonadjacent bases give distances below one.
+For adjacent bases $a,b$, consider a pair outside any single copy
+with at least one new point. Its squared distance has linear coefficient
+\[
+           -2\big((b-a)\cdot h_a+(a-b)\cdot h_b\big)<0 .
+\]
+Both inner products are nonnegative. At least one new point belongs to
+a copy along an edge other than $ab$, giving strictness. Finiteness now
+ensures all the required inequalities and proximity bounds at once.
+
+Each copy contributes $44$ new vertices and $131$ new edges. Sending
+each part to its old endpoint defines a retraction. Every vertex $u$
+in a copy has at least five neighbours there. Another vertex $v$ in
+the copy shares at most three of them. An outside vertex sees at most
+the two old endpoints there. Thus $N(u)\not\subseteq N(v)$ for $v\ne u$.
+
+If $F$ covers all vertices, every neighbourhood therefore spans $\R^4$
+affinely and no containment occurs. Suppose a proper module $S$ has at
+least two vertices. Every vertex in $S$ has a neighbour in $S$, since
+otherwise its neighbourhood is contained in that of any other member.
+By connectivity some outside vertex sees all of $S$. Every member
+therefore lies in a triangle. New points lie in no triangle since their
+neighbours lie in a single induced bipartite copy. Thus $S$ contains
+only old points. Each old point has a new neighbour adjacent to no other
+old point, contradicting the module property. This proves
+Theorem~\ref{extension}.\hfill$\square$
+
+\paragraph{Size and colouring.}
+Starting with a maximum matching of size $\nu$, add one incident edge
+for each unmatched vertex. Unmatched vertices are pairwise nonadjacent,
+so the cover has $|X|-\nu$ edges. If any finite diameter graph in $\R^4$
+requires more than five colours, a smallest induced subgraph with that
+property is connected and has minimum degree at least five. Otherwise we
+could colour its components separately or restore a deleted low-degree
+vertex. The theorem thus permits all its extra neighbourhood conditions
+when seeking a finite obstruction. It does not preserve vertex-criticality
+or reduce the problem for arbitrary bounded sets to the finite case.
+
+\newpage
+\section{How many edges can full neighbourhoods support?}
+
+We now use the construction selectively. Attaching copies along an entire
+edge cover would add linearly many vertices and change the leading edge
+density. Instead we arrange that only six neighbourhoods need repair.
+
+\begin{theorem}\label{density}
+Among $n$-point sets of diameter one in $\R^4$ with
+$\aff N(v)=\R^4$ at every vertex, the maximum edge count is
+\[
+                        n^2/7+O(n).
+\]
+For every $n\ge320$ and $\xi>0$ the lower construction gives a connected
+three-chromatic graph with incomparable open neighbourhoods, no proper
+module of size at least two and minimum enclosing radius $R$ satisfying
+$1/3<R^2<1/3+\xi$.
+\end{theorem}
+
+The companion paper \cite[Theorem 1]{L2} gives the leading coefficient
+$4/23$ for neighbourhoods of affine dimension at least three. In those
+examples the \emph{vectors} from each vertex to its neighbours already
+span $\R^4$. The condition here requires affine dimension four of the
+neighbours alone.
+
+\subsection*{Upper bound}
+
+Use the blocks of \cite[Sections 2--3]{L1}. A block consists of all
+points of the given set on a pair of concentric circles in orthogonal
+planes, with squared radii summing to one and at least three points on
+each. Two estimates there use only the diameter constraint. The general
+upper bound on $t$ points is $t^2/4+O(t)$, and if no block has size at
+least $n/2$, the bound is $(9/64+o(1))n^2$. Since $9/64<1/7$, it suffices
+to consider a block with $m=n-t\ge n/2$ points.
+
+Write $a$ for the number on the larger-radius circle, choosing either
+in case of equality. Only the extremes of its occupied arc can have
+a neighbour on that circle, since the radius is at least $1/\sqrt2$
+and the points lie on an arc of angle at most $\pi/2$. Every other
+point has just the opposite circle's points as neighbours in the block.
+It needs at least two outside neighbours to raise the affine dimension
+from two to four. A point seeing three points of either circle lies on
+the opposite circle, by subtracting the three squared-distance equations.
+Thus $2(a-2)\le2t$. With at most $4t$ edges to the outside and at most
+$m$ edges within individual circles, the total is at most
+\[
+                 a(m-a)+t^2/4+O(n).
+\]
+For $n/3\le t\le n/2$ this is at most $(m^2+t^2)/4+O(n)\le
+5n^2/36+O(n)$. For $t<n/3$ we have $t<m/2$ and $a\le t+2$.
+Substituting $t$ for $a$ in the upper bound costs at most $2m$.
+We obtain $nt-7t^2/4+O(n)\le n^2/7+O(n)$.
+
+\subsection*{Three paths for the lower bound}
+
+Reserve $6\cdot44$ vertices for the attachments. Write
+\[
+ n-264=7m+j,\qquad 0\le j\le6,\qquad b=3m+j-2.
+\]
+Here $m\ge8$ and $b\ge22$. We use the four circles from
+\cite[Section 2]{L2}. Two opposite groups $A,B$ of sizes $2m+2,b$
+give a complete bipartite graph, as do two groups $C_+,C_-$ of size
+$m$ each. The remaining edges will be a path through $B$ and two alternating paths,
+one between $A$ and $C_+$ and one between $A$ and $C_-$.
+
+\newpage
+\section{Arranging the paths}
+
+Choose $\beta>0$ small with $2b\beta<\pi/4$. Set
+\[
+ g=\sqrt3/2,\qquad s=\frac1{2\cos\beta},\qquad
+ r=\sqrt{1-s^2},\qquad a=g-r,\qquad H=\tfrac12-a .
+\]
+Thus $0<H<1/2<r$. For $A$ use the circle
+$x(u)=r(\cos u\,e_1+\sin u\,e_2)$. In the $(e_4,e_3)$ plane take
+$B$ on the circle of radius $s$ about zero at angles
+$k(\pi-2\beta)$ for $k=0,\ldots,b-1$. All cross distances are one.
+Within $B$, an index difference $k>0$ gives smaller angle
+$\pi-2k\beta$ for odd $k$ and $2k\beta$ for even $k$. Thus all points
+are distinct and precisely the successive pairs give unit chords.
+
+For $\sigma=\pm1$ take $C_\sigma$ on the circle with centre $o=He_1$
+parametrised by
+\[
+ c_\sigma(t)=o+\tfrac12(-e_1+\sigma e_3)\cos t
+                   -\tfrac12(\sigma e_2+e_4)\sin t.
+\]
+The coefficient vectors for the two circles are mutually orthogonal
+of length $1/\sqrt2$, giving unit distances between $C_+$ and $C_-$.
+For fixed $n$, as $\beta,u,t\to0$ the limiting positions of $A,B,C_\pm$
+are respectively $g e_1,\ \pm e_4/2,\ \pm e_3/2$.
+Taking $\beta$ small and then restricting $|u|,|t|$ keeps the groups
+disjoint, all $B$--$C_\sigma$ distances below one, and the diameters
+of $A$ and each $C_\sigma$ below one.
+
+\paragraph{Adjacent forbidden arcs.}
+Expanding the remaining distances gives
+\[
+ F(u,t)=|x(\sigma u)-c_\sigma(t)|^2-1
+       =H(1-\cos t)+2rH(1-\cos u)-r(1-\cos(t-u)).
+\]
+For $0<z<\pi$ the values $F(z,0),F(0,z),F(z,z)$ have signs $-,-,+$
+since their coefficients of $1-\cos z$ are $-2ra,H-r,H(1+2r)$.
+Choose $0<u_0<\pi/4$ sufficiently small. Given $u_i$, first choose
+$t_i\in(0,u_i)$ with $F(u_i,t_i)=0$, then $u_{i+1}\in(0,t_i)$
+with $F(u_{i+1},t_i)=0$. The signs ensure both choices exist.
+For $i=0,\ldots,m-1$ this gives
+\[
+           u_0>t_0>u_1>t_1>\dots>u_{m-1}>t_{m-1}>u_m>0.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
+\draw[gray] (-.5,0)--(12.6,0);
+\foreach \j in {0,1,2}{
+ \draw[link,thick] (4*\j,0) .. controls (4*\j+1,1.28) and (4*\j+3,1.28) .. (4*\j+4,0);
+ \fill[link] (4*\j+2,.96) circle (2pt);
+}
+\foreach \x/\lab in {0/u_3,4/u_2,8/u_1,12/u_0}{
+ \draw[link,fill=white,thick] (\x,0) circle (2.3pt);
+ \node[below] at (\x,-.06) {$\lab$};
+}
+\foreach \x/\lab in {2/t_2,6/t_1,10/t_0}{
+ \node[above] at (\x,1) {$\lab$};
+}
+\end{tikzpicture}
+
+\small Figure 1. Successive forbidden intervals share their endpoints.
+Each filled point on the second circle has two contacts on the first.
+The drawing shows order and incidence only.
+\end{center}
+
+For fixed $t_i$, $F(\cdot,t_i)$ is a constant plus a single sinusoid.
+In $(-\pi,\pi)$ its two zeros are $u_{i+1}$ and $u_i$ and it is positive
+precisely between them, by the signs at zero and $t_i$.
+Take $A=\{x(\sigma u_i):0\le i\le m,\ \sigma=\pm1\}$ and
+$C_\sigma=\{c_\sigma(t_i):0\le i<m\}$. No selected angle falls in
+an open forbidden interval. Each $c_\sigma(t_i)$ sees exactly
+$x(\sigma u_{i+1})$ and $x(\sigma u_i)$ in $A$. This gives both paths.
+
+\newpage
+\section{Six attachments suffice}
+
+Every neighbourhood contains the opposite group, so it affinely spans
+at least the opposite circle plane. At each internal path vertex we
+show that the two path neighbours add two dimensions. Project their
+vectors from the common centre of the circle pair onto the plane of the
+vertex's own circle. We need a nonzero determinant there.
+
+At an internal $B$ vertex the projected vectors are the two neighbours
+themselves and their angular separation is $4\beta$. At an internal $A$
+vertex the projected $C_\sigma$ neighbours have coordinates
+$(H-\tfrac12\cos t,-\tfrac{\sigma}{2}\sin t)$. For parameters $t<t'$
+write $\Delta=(t'-t)/2$, $\Sigma=(t'+t)/2$. The absolute determinant is
+\[
+          \sin\Delta\big(\tfrac12\cos\Delta-H\cos\Sigma\big)>0.
+\]
+At a $C_\sigma$ vertex take the orthonormal basis
+$(-e_1+\sigma e_3)/\sqrt2,-(\sigma e_2+e_4)/\sqrt2$.
+The projected vectors $x(\sigma u)-o$ have coordinates
+$(H-r\cos u,-r\sin u)/\sqrt2$. With the same half-difference and
+half-sum convention their determinant is
+\[
+           r\sin\Delta\big(r\cos\Delta-H\cos\Sigma\big)>0.
+\]
+Both signs follow from $0<\Delta<\Sigma<\pi/4$ and $H<1/2<r$.
+
+Attach $D$ along the first and last edge of each path. Every old
+vertex has degree at least two before attachment, so Section~6 applies.
+All six endpoints and all new vertices now have affinely spanning
+neighbourhoods. The three paths together with the two complete
+bipartite graphs and the six copies give $n$ points and
+\[
+          (2m+2)b+m^2+(b-1)+4m+6\cdot131=n^2/7+O(n)
+\]
+edges, since $m=n/7+O(1)$ and $b=3n/7+O(1)$.
+
+\paragraph{Incomparability and modules.}
+For vertices in a copy, Section~6 already excludes containment of
+their neighbourhoods in any other one. Each remaining vertex sees
+its entire opposite group and two path neighbours. Any new point
+or old point from another group sees at most two in that opposite
+group. Another vertex in the same group cannot share both path
+neighbours, since the paths have no four-cycle.
+
+The graph is connected. As in Section~6, a proper module of size at
+least two consists entirely of old points on triangles and excludes
+the endpoints of the selected edges. No $C_\sigma$ vertex lies on a
+triangle. Its old neighbours are the opposite group and two $A$ points
+with contacts only on its own side. If a module contains an $A$ point,
+its outside $C_\sigma$ neighbour excludes all $B$ vertices. This leaves
+the independent set $A$, impossible since each member needs a neighbour
+inside the module. A module contained in $B$ misses the ends of the path
+through $B$. Some outside vertex of the path must therefore see the
+whole module, forcing a triangle within the path. This too is impossible.
+
+\newpage
+\paragraph{Colouring and radius.}
+Give $A$ one colour. Alternate the other two colours along $B$ and give
+these colours to $C_+$ and $C_-$ respectively. Pull back the colouring
+along the retraction of Section~6. Every edge within $B$ forms a triangle
+with any vertex of $A$, so three colours are necessary.
+
+The five limiting positions of Section~8 are all at squared distance
+$1/3$ from $e_1/(2\sqrt3)$. For fixed $n$ choose $\beta$ and then $u_0$
+small enough to place the old set in the open ball about that centre
+of squared radius $1/3+\xi$. Choose the six attachments sufficiently
+small to stay in this ball. Conversely, the mean squared distance from
+any centre to a unit triangle's vertices equals $1/3$ plus the squared
+distance to its centroid. Two different choices in $A$ with the same
+edge of $B$ give different centroids. Thus $R^2>1/3$, completing the
+proof of Theorem~\ref{density}.\hfill$\square$
+
+\subsection*{Scope and verification}
+
+Deleting the two old endpoints of any attached copy separates its
+new points from the other copies. After deleting any new point, the
+original three-chromatic graph remains an induced subgraph. In particular these examples do not
+give the corresponding lower bound for vertex-critical graphs. The
+general four-dimensional Borsuk problem remains open here.
+
+A simpler retraction already follows from a three-dimensional construction
+in \cite[Theorem 7.1 and Lemma 8.2(a)]{K}. Start with $n\ge4$ points
+of diameter one having $2n-2$ diameters. Add a point in the relative
+interior of an edge of their ball intersection. Its only neighbours
+are the endpoints of the dual edge. Both also see either old endpoint
+of the chosen arc. Sending the new point to such an endpoint gives a
+retraction, with a neighbourhood containment. In Theorem~\ref{extension}
+we exclude all such containments.
+
+All proofs above are independent of computer calculations. For an
+optional check of Sections 3--4, run
+\begin{center}
+\texttt{python -IBS verify\_extension.py}
+\end{center}
+with Python 3.10 or later. The program enumerates the labels and edges,
+checks connectivity, degrees, common neighbours and the designated edge,
+and computes the rank of the $132\times184$ integer matrix by elimination
+modulo $101$. Each edge row has just two nonzero blocks, $Y$ in the
+columns of $X$ and $X$ in the columns of $Y$. The rank is $132$, giving
+a maximal minor nonzero modulo $101$ and hence over $\R$. The program
+checks only these finite data. The passage to exact unit distances and
+the choice of directions use the arguments in the paper.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{B}
+K. Bezdek, Z. L\'angi, M. Nasz\'odi and P. Papez,
+\href{https://doi.org/10.1007/s00454-007-1334-7}{Ball-Polyhedra},
+\emph{Discrete Comput. Geom.} \textbf{38} (2007), 201--230.
+\bibitem{Q}
+T. Brysiewicz and R. Sinn,
+\href{https://arxiv.org/abs/2609.02818v1}{Local dimension testing via quadratic obstructions},
+arXiv:2609.02818v1 (2026).
+\bibitem{K}
+Y. S. Kupitz, H. Martini and M. A. Perles,
+\href{https://arxiv.org/abs/0905.1528v1}{Ball polytopes and the V\'azsonyi problem},
+arXiv:0905.1528v1 (2009).
+\bibitem{L1}
+S. Li,
+\href{https://github.com/SatoriYoukai/borsuk-critical-diameter-graphs/blob/9743fa3d941c44e767e9c3a24a18301e8d360702/main.pdf}{Neighbourhoods and edge counts in critical diameter graphs},
+companion paper (2026).
+\bibitem{L2}
+S. Li,
+\href{https://github.com/SatoriYoukai/borsuk-critical-diameter-graphs/blob/da5a76307ac5effe924c8b568d0ac383bfba096d/density.pdf}{Sharp leading coefficients for two classes of diameter graphs in four dimensions},
+companion paper (2026).
+\bibitem{R}
+L. Rastanawi, R. Sinn and G. M. Ziegler,
+\href{https://arxiv.org/abs/2007.00645v1}{On the dimensions of the realization spaces of polytopes},
+arXiv:2007.00645v1 (2020).
+\end{thebibliography}
+\end{document}

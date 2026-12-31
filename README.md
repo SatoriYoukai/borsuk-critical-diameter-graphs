@@ -1,12 +1,30 @@
 # Neighbourhoods and edge counts in critical diameter graphs
 
-Siyuan Li · [Upper bounds and vertex motion](main.pdf) ([TeX](main.tex)) · [Sharpness](density.pdf) ([TeX](density.tex)) · [Minimum separation](spacing.pdf) ([TeX](spacing.tex)) · [Checksums](SHA256SUMS)
+Siyuan Li · [Upper bounds and vertex motion](main.pdf) ([TeX](main.tex)) · [Sharpness](density.pdf) ([TeX](density.tex)) · [Minimum separation](spacing.pdf) ([TeX](spacing.tex)) · [Extensions](extension.pdf) ([TeX](extension.tex), [check](verify_extension.py)) · [Checksums](SHA256SUMS)
 
 Take $n$ distinct points of diameter one in $\mathbb R^4$ and join every pair at distance one. The [first paper](main.pdf) bounds the number of edges under two separate neighbourhood conditions. The [second paper](density.pdf) attains both bounds to leading order, with no restriction on the minimum separation $\rho$.
 
 When $\log(1/\rho)=o(n\log n)$, the sharp coefficient of $n^2$ drops from **$1/7$ to $1/8$** for incomparable open neighbourhoods and from **$4/23$ to $1/6$** for neighbourhoods of affine dimension at least three. The [third paper](spacing.pdf) determines both curves as this restriction is relaxed. Imposing both neighbourhood conditions gives the first curve.
 
 The first curve gives an upper bound for vertex-critical diameter graphs in four dimensions because their open neighbourhoods are incomparable. We leave open whether it is sharp in that class. In our constructions attaining the sharp coefficients, a triangle or a four-clique forces all the colours used. Deleting a vertex outside that clique leaves the chromatic number unchanged.
+
+The [fourth paper](extension.pdf) characterises when points can be added to a connected diameter graph so that every vertex has degree at least two, with all original positions fixed. Whenever this is possible, one can also make every open neighbourhood affinely span four dimensions and extend every proper colouring of the original graph. With no separation restriction, raising the required affine dimension from three to four lowers the sharp coefficient from **$4/23$ to $1/7$**.
+
+## Extending four-dimensional diameter graphs without changing the chromatic number
+
+[Paper (PDF)](extension.pdf) · [LaTeX source](extension.tex) · [Optional exact check](verify_extension.py)
+
+For a finite set of diameter one in four dimensions, join every pair at distance one and suppose the graph is connected. Can we keep all positions and add points so that each point has at least two diametrical partners?
+
+[Theorem 1](extension.pdf#page=1) gives an exact test. Every closed unit ball centred at an original point must be essential to their intersection. It suffices to check the leaves. For a leaf $q$ adjacent to $p$, the vector $q-p$ must lie outside the cone of nonnegative combinations of the other edges directed out of $p$. [Section 2](extension.pdf#page=2) gives a four-point obstruction and relates the test to [Bezdek and coauthors](https://doi.org/10.1007/s00454-007-1334-7).
+
+Whenever the test passes, in particular whenever the minimum degree is at least two, every old colouring extends. The new graph retracts onto the old graph. Every open neighbourhood affinely spans four dimensions, no two are comparable by inclusion, and no proper module contains two or more vertices. [Section 6](extension.pdf#page=6) attaches a fixed bipartite graph along any edge cover, adding 44 points and 131 edges per selected edge.
+
+[Theorem 2](extension.pdf#page=7) gives the maximum edge count $n^2/7+O(n)$ under the affine spanning condition alone. The examples use [six attachments](extension.pdf#page=9) and need exactly three colours. They do not give a matching lower bound for vertex-critical graphs or resolve the general four-dimensional Borsuk problem.
+
+All proofs are on paper. Run `python -IBS verify_extension.py` with Python 3.10 or later to check the 46-vertex graph and its incidence Jacobian of rank 132 modulo 101. Rebuild offline with Tectonic 0.17.0 and the required TeX resources cached using `SOURCE_DATE_EPOCH=1798718663 tectonic --only-cached --untrusted --keep-logs extension.tex`. The timestamp is a build constant.
+
+Siyuan Li organised the project and set its goals and review criteria. OpenAI Codex with GPT models developed the proofs and constructions, wrote the paper and verification program and conducted the internal reviews. There has been no independent human verification. No priority claim is made.
 
 ## Minimum separation and edge counts in four-dimensional diameter graphs
 
@@ -69,15 +87,16 @@ The existence of a finite obstruction in dimension four with $k=5$ is left open.
 
 The terminology follows [Dochtermann](https://arxiv.org/abs/math/0605275v4). The first paper discusses the two-circle results of [Swanepoel](https://arxiv.org/abs/0707.0213v1) and [Kupavskii](https://doi.org/10.1007/s00454-014-9581-x), the pyramid construction of [Katz](https://doi.org/10.1007/BF02187719) and a rotation argument of [Kupavskii and Polyanskii](https://arxiv.org/abs/1402.3694v4). We make no priority claim.
 
-Siyuan Li organised the project and set its goals and review criteria. Google Antigravity with Gemini 4 Neon proposed the extremal order, adapted the circular motion and gave initial arguments for the quadrant colouring and the degree bound at isolated points for $k=5$. These contributions concern the first paper. OpenAI Codex with GPT models developed the first paper’s arc argument, compact extension, edge bounds and quadratic example, as well as the constructions and proofs in the second and third papers. Codex wrote all three papers and conducted the internal reviews. There has been no independent human verification.
+Siyuan Li organised the project and set its goals and review criteria. Google Antigravity with Gemini 4 Neon proposed the extremal order, adapted the circular motion and gave initial arguments for the quadrant colouring and the degree bound at isolated points for $k=5$. These contributions concern the first paper. OpenAI Codex with GPT models developed the first paper’s arc argument, compact extension, edge bounds and quadratic example, as well as the constructions and proofs in the other three papers. Codex wrote all four papers and the optional verification program and conducted the internal reviews. There has been no independent human verification.
 
 ## Rebuilding
 
-All three PDFs were built with Tectonic 0.17.0. To verify the supplied files and rebuild offline with the required TeX resources already cached, run the following in a POSIX shell.
+All four PDFs were built with Tectonic 0.17.0. To verify the supplied files and rebuild offline with the required TeX resources already cached, run the following in a POSIX shell.
 
 ~~~sh
 sha256sum -c SHA256SUMS
 SOURCE_DATE_EPOCH=1798711887 tectonic --only-cached --untrusted main.tex
 SOURCE_DATE_EPOCH=1798716203 tectonic --only-cached --untrusted density.tex
 SOURCE_DATE_EPOCH=1798717200 tectonic --only-cached --untrusted spacing.tex
+SOURCE_DATE_EPOCH=1798718663 tectonic --only-cached --untrusted extension.tex
 ~~~
