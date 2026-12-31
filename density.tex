@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,tikz}
+\definecolor{link}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={Sharp leading coefficients for two classes of diameter graphs in four dimensions},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\aff}{\operatorname{aff}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}Sharp leading coefficients for two classes\\of diameter graphs in four dimensions}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the constructions and proofs, wrote this note
+and conducted the internal reviews. There has been no independent human verification.
+We make no priority claim.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+We determine the leading coefficients of the maximum number of edges
+in two classes of four-dimensional diameter graphs. They are $1/7$
+for incomparable open neighbourhoods and $4/23$ for neighbourhoods
+of affine dimension at least three. The upper bounds are from the
+companion paper. For every $n\ge100$ we construct matching examples
+to leading order by placing two pairs of orthogonal circles so that
+the edges between the pairs form a matching or small stars. The examples have
+chromatic number three.
+\end{abstract}
+
+\section{Two extremal problems}
+
+For a set $X$ of $n$ points in $\R^4$ of diameter one, take
+\emph{all} unit pairs as edges. Write $e(X)$ for the edge count and
+$N(v)$ for the open neighbourhood of $v$. Consider two maximum values
+of $e(X)$, with a separate restriction in each problem.
+\begin{itemize}
+\item $f_1(n)$ requires $N(v)\not\subseteq N(w)$ for every $v\ne w$.
+Such a graph is called \emph{stiff} \cite[Definition~6.4]{D}.
+\item $f_2(n)$ requires $\dim\aff N(v)\ge3$ for every vertex $v$.
+\end{itemize}
+
+\begin{theorem}\label{main}
+For every integer $n\ge100$,
+\[
+ \begin{aligned}
+  n^2/7+5n/14-2 &\le f_1(n)\le n^2/7+O(n),\\
+  4n^2/23+21n/46-6 &\le f_2(n)\le 4n^2/23+O(n).
+ \end{aligned}
+\]
+For each $\varepsilon>0$ the two lower bounds have witnesses of
+chromatic number three with vertex connectivity at least $2n/23$
+and minimum enclosing radius $R$ satisfying $1/3<R^2<1/3+\varepsilon$.
+At every vertex $v$ the vectors $w-v$ for $w\in N(v)$ span $\R^4$.
+\end{theorem}
+
+A graph is \emph{vertex-critical} if deleting any vertex lowers its
+chromatic number. Such a graph is stiff, since a containment would allow us
+to delete one vertex and then copy the colour of another.
+Our examples are not vertex-critical. The maximum for vertex-critical
+graphs and the optimal linear terms for $f_1,f_2$ remain undetermined here.
+
+\subsection*{Why two pairs of circles?}
+
+The upper bounds follow from \cite[Theorem~1]{L}. Its proof counts points on a pair of
+concentric circles in orthogonal planes, with squared radii summing
+to one. Every point of either circle sees the whole opposite circle.
+With at least four points on the larger circle, all but its two arc
+endpoints need outside neighbours
+under either restriction. One outside point can see at most two
+points there. Stiffness imposes a further cost, since a sole outside
+neighbour cannot also serve another interior point.
+
+For the underlying Lenz configuration and the use of several such pairs
+see Kupavskii \cite[pp.~850--853]{K}. Swanepoel \cite[p.~20]{S}
+uses the arcs excluded by outside points to insert a point.
+Here we choose the outside points on a second pair of circles and
+arrange the excluded arcs so that their endpoints give precisely
+the required edges between the pairs.
+
+\newpage
+\section{Two pairs of orthogonal circles}
+
+We construct four groups $A,B,C_+,C_-$ and put $C=C_+\cup C_-$. Fix $q\in\{1,2\}$ for
+$f_q$, put $h=n\bmod 2$ and take
+\[
+ |C_+|=|C_-|=m,\qquad |A|=2qm-h,\qquad |B|=n-(2q+2)m+h.
+\]
+Section~4 chooses $m$ with $m\ge8$ and $|A|,|B|\ge m+2$.
+By parity $|B|$ is even. We want all edges between $A$ and $B$,
+all edges between $C_+$ and $C_-$, and a perfect matching within
+$B$. The only other edges will join $A$ to $C_+\cup C_-$.
+
+Write $P=\langle e_1,e_2\rangle$ and $Q=\langle e_3,e_4\rangle$ in
+the standard basis of $\R^4$. For a sufficiently
+small \emph{positive} angle $\beta$, put
+\[
+ g=\sqrt3/2,\qquad s=\frac1{2\cos\beta},\qquad
+ r=\sqrt{1-s^2},\qquad a=g-r,\qquad H=\tfrac12-a.
+\]
+Thus $s>1/2$, $a,H>0$ and $r-H=g-1/2>0$.
+
+\paragraph{The first pair.}
+Choose $A$ on the circle $x(u)=r(\cos u\,e_1+\sin u\,e_2)$ for
+small $|u|$. In $Q$ use the circle of radius $s$ about zero,
+measuring angles in the basis $(e_4,e_3)$. For $M=|B|/2$ take
+the following angles for $B$, with integer $j$.
+\[
+ 6j\beta,\qquad 6j\beta+\pi-2\beta,\qquad 0\le j<M .
+\]
+All $A$--$B$ distances equal one since $r^2+s^2=1$. Choose
+$6M\beta<\pi/4$. Within either column the angular separation is
+less than $\pi/4$. Between the columns the smaller angle is
+$\pi-|6(j-i)-2|\beta$, at most $\pi-2\beta$, with equality
+precisely for $i=j$. Thus the longest chords within $B$ form
+a perfect matching, of length $2s\cos\beta=1$.
+
+\paragraph{The second pair.}
+Take $o=He_1$. Choose $C_\sigma$, for $\sigma=\pm1$, on
+\[
+ c_\sigma(t)=o+\tfrac12(-e_1+\sigma e_3)\cos t
+                 -\tfrac12(\sigma e_2+e_4)\sin t
+\]
+for small $|t|$. The four coefficient vectors of the two circles
+are mutually orthogonal, each of length $1/\sqrt2$. Every
+$C_+$--$C_-$ distance therefore equals one.
+
+As $\beta,u,t\to0$ with $M$ fixed, $A$ approaches $g e_1$,
+the columns of $B$ approach $\pm e_4/2$, and $C_\pm$ approach
+$\pm e_3/2$. In particular the limiting squared distances from
+$B$ to $C_\pm$ are $1/2$. Choose $\beta$ small enough and then
+restrict $|u|,|t|$ so these distances stay below one, as do
+distances within $A$ and within either $C_\sigma$. The five
+limiting positions are distinct, so there are no coincidences
+between groups.
+
+\subsection*{A point on the second pair excludes one arc on the first}
+
+It remains to control the distances from $A$ to $C_\pm$.
+Since $|x(0)-c_+(0)|^2=(r+a)^2+1/4=1$, expanding gives
+\begin{equation}\label{f}
+ \begin{aligned}
+ F(u,t)&=|x(u)-c_+(t)|^2-1\\
+       &=H(1-\cos t)+2rH(1-\cos u)-r(1-\cos(t-u)).
+ \end{aligned}
+\end{equation}
+The expression for $c_-(t)$ is $F(-u,t)$. For $0<z<\pi$ we have
+\[
+ F(0,z)=(H-r)(1-\cos z)<0,\quad F(z,z)=H(1+2r)(1-\cos z)>0,
+\]
+\[
+ F(z,0)=-2ra(1-\cos z)<0 .
+\]
+This last strict sign is the reason for keeping $\beta$ positive.
+
+\newpage
+\section{Choosing the contacts}
+
+Take any sufficiently small $\eta>0$. Since $F(\eta,0)<0$, we
+can take $0<t<\eta$ so small that $F(\eta,t)<0$. The signs of
+$F(u,t)$ at $u=0,t,\eta$ are then $-,+,-$. This function of $u$
+is a constant plus a single sinusoid. It has just two simple zeros
+in a period, with
+\[
+ 0<\ell(t)<t<U(t)<\eta .
+\]
+In $(-\pi,\pi)$ it is positive precisely between them. Both
+partial derivatives are nonzero at each zero. Indeed, for either
+endpoint $u$ the function $F(u,\cdot)$ is also a constant plus a
+single sinusoid and takes opposite signs at $0$ and $u$.
+
+Choose $t_1$ this way. For each next step take a new upper limit
+$\eta_{i+1}<\ell(t_i)$ and repeat, with $\eta_1=\eta$. Thus the
+closed intervals $I_i=[\ell_i,U_i]$, with $\ell_i=\ell(t_i)$ and
+$U_i=U(t_i)$, are disjoint and positive. All $2m$ intervals $I_i,-I_i$ are pairwise disjoint.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[gray] (0,0) -- (14.1,0);
+\foreach \x/\lab in {0/0,1.45/\ell_2,2.8/t_2,4.75/U_2,6.1/\eta_2,7.7/\ell_1,9.5/t_1,12.2/U_1,13.8/\eta_1}{
+ \draw (\x,-.08)--(\x,.08);
+ \node[below] at (\x,-.1) {$\lab$};
+}
+\foreach \a/\b/\i in {1.45/4.75/2,7.7/12.2/1}{
+ \draw[link,line width=2.3pt] (\a,0)--(\b,0);
+ \filldraw[draw=link,fill=white,thick] (\a,0) circle (2.2pt) (\b,0) circle (2.2pt);
+ \node[text=link,above] at ({(\a+\b)/2},.08) {$F(u,t_{\i})>0$};
+}
+\draw[gray] (0,.72)--(0,.86)--(6.1,.86)--(6.1,.72);
+\node[above] at (3.05,.86) {range for step 2};
+\node[above] at (9.95,.86) {first forbidden arc};
+\end{tikzpicture}
+
+\small Figure 1. Order of the angles, not to scale. The whole search
+for the next arc fits between zero and the preceding left endpoint.
+Open circles mark the available contacts.
+\end{center}
+
+\paragraph{Even and odd orders.}
+Start with $c_\sigma(t_i)$ in $C_\sigma$ for $1\le i\le m$.
+For each such point take $x(\sigma\ell_i)$ in $A$, and also
+$x(\sigma U_i)$ if $q=2$. The $t_i$ are distinct because they lie in disjoint intervals.
+All the selected $A$ angles are distinct.
+Each $A$ point has distance one to its designated $C$ point and
+distance strictly below one to all other $C$ points, since it lies
+outside their closed intervals. This finishes the construction for
+even $n$.
+
+For odd $n$ we must save one $A$ point. If $q=2$, remove
+$x(U_1)$. Its designated point still sees $x(\ell_1)$.
+If $q=1$, remove $x(-\ell_1)$ and replace $c_-(t_1)$ by
+$c_-(-t_1)$. Since $F(-u,-t_1)=F(u,t_1)$, the replacement
+has exactly the same distances to $A$ as $c_+(t_1)$. The two
+now share $x(\ell_1)$ as their unique neighbour in $A$.
+Their groups are different. Inside $C_-$ the negative parameter
+is distinct from the remaining positive ones. The strict separation estimates of Section~2 use $|t|$ and still hold.
+
+\paragraph{Neighbourhoods.}
+Every vertex $v$ sees the whole of its opposite group
+($A$ opposite $B$, $C_+$ opposite $C_-$). The vectors from $v$
+to those points span the direction plane of the opposite circle
+together with the radial direction of $v$ on its own circle. Indeed,
+three distinct opposite points span their plane affinely. This
+three-dimensional space is perpendicular to the tangent at $v$.
+
+Every vertex also has an edge with nonzero tangential component at that vertex.
+For $B$ the matching chord is not radial. On each contact from $A$
+to $C_\sigma$, the partial derivatives of the squared distance with
+respect to the two angles are nonzero, even after reflection.
+Each derivative is twice the dot product of a tangent vector with
+the directed edge towards that endpoint. Thus the neighbour vectors
+span $\R^4$ at every vertex. In particular $\dim\aff N(v)\ge3$.
+
+\newpage
+\section{Counting the edges}
+
+For $q=1$ the graph is stiff. Within $A$ the sets of neighbours in
+$C_+\cup C_-$ are nonempty and disjoint. Within each $C_\sigma$
+the assigned $A$ points are distinct. Within $B$ the mates are
+distinct. Across groups each vertex sees its entire opposite group,
+whereas a vertex from a different group sees at most one point
+there. This also works when two vertices share $x(\ell_1)$.
+For $q=2$ two endpoints assigned to the same point have equal
+neighbourhoods. Only the affine condition is needed.
+
+Put $b=|B|$. The two complete bipartite graphs and the matching
+give $(2qm-h)b+m^2+b/2$ edges. Add $2m$ contacts when $q=1$
+and $4m-h$ when $q=2$. Substituting $b=n-(2q+2)m+h$ and
+using $h^2=h$ gives the following identities for the two edge counts $E_q$.
+\[
+ \begin{aligned}
+ 14E_1 &=2n^2+(7-2h)n+11h-2(7m-n-3h)^2,\\
+ 92E_2 &=16n^2+(54-12h)n+(1+10h)^2-138h-(46m-4n-1-10h)^2.
+ \end{aligned}
+\]
+Choose $m$ nearest to $(n+3h)/7$ or $(4n+1+10h)/46$ respectively,
+breaking ties arbitrarily. Thus $m$ lies between $n/7-1/2$ and
+$n/7+1$ in the first case, and between $2n/23-1/2$ and $2n/23+1$
+in the second. For $n\ge100$ this gives $m\ge8$, $b\ge n/3$
+and $|A|,b\ge m+2$. The squared terms cost at most $7/4$ and
+$23/4$ edges respectively. Since $(1+10h)^2-138h\ge-17$,
+both lower bounds follow.
+
+\paragraph{Connectivity.}
+Delete at most $m$ vertices. The remaining $A,B$ form a connected
+subgraph. If both $C$ groups survive, their union is connected
+and at least one contact survives. Indeed, before deletion choose one contact at each $C$ vertex. At most one $A$ point is
+used twice, so at least $2m-1>m$ contacts can be taken disjoint. If one $C$ group disappears, no other point was deleted
+and each remaining $C$ point sees $A$. Thus the connectivity is
+at least $m+1\ge 2n/23$.
+
+\paragraph{Colour and radius.}
+Give $A$ colour one, the two columns of $B$ colours two and three,
+and $C_+,C_-$ colours two and three respectively. Each matching
+edge in $B$ forms a unit equilateral triangle with every point of
+$A$, so three colours are necessary. Deleting a vertex still leaves
+a triangle. Moreover the mean squared distance from any centre to
+the three vertices equals $1/3$ plus its squared distance to their
+centroid. Two choices in $A$ give distinct centroids, forcing
+$R^2>1/3$. The five limiting positions in Section~2 are all at
+squared distance $1/3$ from $e_1/(2\sqrt3)$. For each fixed $n$
+we may therefore take $\beta$ and then $\eta$ small enough to achieve
+$R^2<1/3+\varepsilon$ as well. This completes the proof of Theorem~\ref{main}.
+\hfill$\square$
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{D} A. Dochtermann,
+\href{https://arxiv.org/abs/math/0605275v4}{Hom complexes and homotopy theory in the category of graphs},
+arXiv:math/0605275v4 (2008).
+\bibitem{K} A. Kupavskii,
+\href{https://doi.org/10.1007/s00454-014-9581-x}{Diameter graphs in $\R^4$},
+\emph{Discrete Comput. Geom.} \textbf{51} (2014), 842--858.
+\bibitem{L} S. Li,
+\href{https://github.com/SatoriYoukai/borsuk-critical-diameter-graphs/blob/9743fa3d941c44e767e9c3a24a18301e8d360702/main.pdf}{Neighbourhoods and edge counts in critical diameter graphs},
+companion paper (2026).
+\bibitem{S} K. J. Swanepoel,
+\href{https://arxiv.org/abs/0707.0213v1}{Unit distances and diameters in Euclidean spaces},
+arXiv:0707.0213v1 (2007).
+\end{thebibliography}
+\end{document}
