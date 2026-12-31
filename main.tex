@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,tikz}
+\definecolor{link}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={Neighbourhoods and edge counts in critical diameter graphs},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\diam}{\operatorname{diam}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}Neighbourhoods and edge counts\\in critical diameter graphs}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+Google Antigravity with Gemini 4 Neon proposed the extremal order, adapted the circular motion
+and gave initial arguments for the quadrant colouring and the degree bound at isolated points for $k=5$. OpenAI Codex with GPT models developed the arc
+argument, compact extension, edge bounds and quadratic example, wrote the paper and conducted the
+internal reviews. There has been no independent human verification.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+An $n$-vertex diameter graph in $\R^4$ has at most $n^2/7+O(n)$ edges
+if its open neighbourhoods are pairwise incomparable. This includes
+every vertex-critical diameter graph. We construct bipartite examples
+with incomparable neighbourhoods and $(1/16+o(1))n^2$ edges.
+We also show that a finite obstruction of minimum order to five-colourability
+in $\R^4$, if one exists, can be moved so that every neighbourhood
+affinely spans at least three dimensions. The key case is a vertex with
+coplanar neighbours. By cutting out two sets along a circular arc, we show
+that some positions of this vertex preserve its old edges but violate the
+diameter constraint. The argument also gives a move adding an edge at
+an isolated point of an inclusion-minimal compact obstruction if its
+neighbours are coplanar and form a relatively open set.
+\end{abstract}
+
+\section{Two consequences of minimality}
+
+For $X\subset\R^d$ of diameter at most one, join two points exactly when
+their distance is one. Write $N(x)$ for the open neighbourhood of $x$
+in this graph. When $X$ is finite, write $e(X)$ for its number of edges.
+For finite $X$ of diameter one a proper $k$-colouring is equivalent to a
+partition into at most $k$ parts of strictly smaller diameter.
+
+\begin{theorem}\label{edges}
+Let $X$ have $n$ points in $\R^4$ and diameter at most one.
+\begin{enumerate}
+\item[(i)] If $N(u)\not\subseteq N(v)$ for all distinct nonadjacent $u,v$,
+then $e(X)\le n^2/7+O(n)$.
+\item[(ii)] If $\dim\aff N(x)\ge3$ for every $x\in X$,
+then $e(X)\le 4n^2/23+O(n)$.
+\end{enumerate}
+The implied constants are absolute.
+\end{theorem}
+
+Call a finite graph \emph{vertex-critical} if deleting any vertex
+lowers its chromatic number. It satisfies the hypothesis of (i). Indeed, given $N(u)\subseteq N(v)$ for distinct nonadjacent $u,v$, delete $u$,
+colour the rest optimally and give $u$ the colour of $v$.
+Adjacent vertices already have incomparable open neighbourhoods.
+Thus (i) is exactly stiffness in the terminology of \cite[Definition~6.4]{D}.
+
+\begin{theorem}\label{move}
+Fix integers $d\ge4$ and $k\ge5$. Among finite sets of diameter one
+in $\R^d$ whose graphs are not $k$-colourable, suppose $X$ has the
+fewest points. By moving one point at a time one can preserve all
+old edges and the diameter, keep the points distinct and obtain
+$\dim\aff N(x)\ge3$ everywhere. Each move adds an edge.
+In particular this dimension bound holds from the outset if $X$ also
+maximises the edge count at that order.
+\end{theorem}
+
+The graph in Theorem~\ref{move} is vertex-critical. In dimension four
+the stronger bound (i) therefore applies \emph{before} any motion.
+We give the edge argument first. Sections~\ref{compact}--\ref{finish}
+prove the motion theorem.
+
+\newpage
+\section{How many points must lie off two circles?}
+
+The unrestricted maximum in four dimensions is $n^2/4+O(n)$.
+The extremal constructions place points on two orthogonal circles.
+Swanepoel \cite[Corollary~3 and Theorem~4]{S} gives the exact maximum
+for large $n$ and a stability theorem. Kupavskii
+\cite[pp.~850--853]{K} uses maximal subsets on two circles
+to count edges and triangles. We recall the geometry to identify
+where the two neighbourhood hypotheses enter. We make no priority claim.
+
+\subsection*{The block determined by six points}
+
+Take a copy of $K_{3,3}$, allowing extra edges within its parts.
+Each triple lies on a unit sphere about a point of the other triple,
+so each spans an affine plane. Subtracting the four squared cross
+distances for two points in each part gives
+\[
+ (a_1-a_2)\cdot(b_1-b_2)=0.
+\]
+The two direction planes are orthogonal and together span $\R^4$.
+The affine planes therefore meet at one point. Take it for the origin.
+Every cross distance now gives $|a|^2+|b|^2=1$, so the triples lie
+on concentric circles in their respective planes, with positive radii
+whose squares sum to one.
+
+A point at distance one from all three members of either triple lies on
+the opposite circle. Indeed, subtracting the three sphere equations
+in pairs puts the point in the opposite plane, and one equation fixes
+its norm. Thus any complete bipartite subgraph with both parts of
+size at least three lies on such a pair of circles.
+
+Call the set of \emph{all} points of $X$ on the two circles a
+\emph{block}. Denote its parts by $A,B$, with $A$ on the circle
+of larger or equal radius. Put
+\[
+ a=|A|,\qquad b=|B|,\qquad m=a+b,\qquad t=n-m.
+\]
+Each outside point sees at most two points of each part.
+A point has at most two neighbours on its own circle. Hence for
+$T=X\setminus(A\cup B)$,
+\begin{equation}\label{basic}
+ e(X)\le ab+m+4t+e(T).
+\end{equation}
+
+\subsection*{Incomparable sets of outside neighbours}
+
+The radius on $A$ is at least $1/\sqrt2$, so the smaller angle
+subtended by any chord of $A$ is at most $\pi/2$. Taking one
+direction as zero puts all angles in $[-\pi/2,\pi/2]$. The difference
+of the extreme angles is itself a smaller angle, hence at most
+$\pi/2$. Chord length increases strictly over this interval of angular
+separations. Only the two extremes can form a unit pair within $A$.
+
+Each of the $a-2$ interior points thus has precisely $B$ as its
+neighbours in the block. Under (i) their sets of outside neighbours
+form an antichain. When $a-2\ge2$ these sets are nonempty. Each of
+the $s$ singleton sets uses an outside point unavailable to all other
+sets. The other $t-s$ outside points can each occur at most twice.
+Counting incidences gives
+\[
+ 2(a-2)-s\le s+2(t-s),\qquad a\le t+2.
+\]
+Allowing $a=3$ gives $a\le t+3$ in general. Under (ii) alone
+each interior point needs an outside neighbour because $B$ is planar.
+Counting the same incidences now gives $a\le2t+2$.
+
+\newpage
+\section{From blocks to a global edge bound}
+
+The neighbourhood conditions may fail after some points are removed.
+We first obtain two estimates that use neither condition.
+
+\subsection*{Removing whole blocks}
+
+For fixed $s\ge2$, a graph on $n$ vertices containing no $K_{s,s}$ has
+$o(n^2)$ edges. To see this, let $c(\mathbf u)$ be the number of
+common neighbours of an ordered $s$-tuple, allowing repetitions.
+Two applications of convexity give
+\[
+ \sum_{\mathbf u} c(\mathbf u)^s
+ \ \ge\ n^s\left(n^{-s}\sum_v \deg(v)^s\right)^s
+ \ \ge\ n^{2s}(2e/n^2)^{s^2}.
+\]
+Indeed $\sum_{\mathbf u}c(\mathbf u)=\sum_v\deg(v)^s$. Without a
+$K_{s,s}$ each $2s$-tuple counted on the left repeats a vertex, so
+the sum is at most $\binom{2s}{2}n^{2s-1}$.
+
+In particular we can recover the general upper bound
+$e(X)\le n^2/4+Cn$ for some absolute $C\ge1$. In the absence of
+a block of size at least eight there is no $K_{4,4}$, so the bound
+holds for a suitable $C$. Otherwise remove such a block and use
+induction in \eqref{basic}. Since $4t\le mt/2$,
+\[
+ e(X)\le m^2/4+m+4t+t^2/4+Ct\le n^2/4+Cn .
+\]
+
+Suppose now that every block in $X$ has fewer than $n/2$ points.
+Repeatedly remove a block of size $m_i\ge128$ from the remaining set
+while possible, leaving $t_i$ points at step $i$. Each block extends
+to a block on the same circles in $X$, so $m_i\le n/2$. The final
+remainder contains no $K_{64,64}$ and contributes $o(n^2)$ edges.
+The products $m_it_i$ count disjoint collections of pairs. By
+\eqref{basic},
+\[
+ e(X)\le\sum_i(m_i^2/4+m_i+4t_i)+o(n^2)
+ \le n^2/8+n+n^2/64+o(n^2).
+\]
+Here $\sum_i4t_i\le\sum_i m_it_i/32\le n^2/64$. The leading
+coefficient $9/64$ is strictly below $1/7$.
+
+\subsection*{Optimising at one large block}
+
+To finish Theorem~\ref{edges}, take a block with $m\ge n/2$. Apply
+the neighbourhood hypothesis in $X$ and the general bound in $T$.
+With $c=1$ in (i) and $c=2$ in (ii), this gives
+\[
+ e(X)\le a(m-a)+t^2/4+O(n),\qquad a\le ct+3 .
+\]
+For $n/(2c+1)\le t\le n/2$, replace $a(m-a)$ by $m^2/4$.
+Then $(m^2+t^2)/4$ is largest at the left endpoint, giving coefficients
+$5/36$ and $17/100$ respectively. Otherwise $ct<m/2$. Replacing
+$a$ by $ct$ loses at most $3n$ in the upper bound, by monotonicity
+up to $m/2$ and the bound on $a$. Completing the square yields
+\[
+ e(X)\le cnt-\big(c(c+1)-1/4\big)t^2+O(n)
+ \le \frac{c^2n^2}{4c(c+1)-1}+O(n).
+\]
+This gives $1/7$ and $4/23$, both larger than the corresponding
+earlier coefficients. Finitely many exceptional orders in the
+small-block estimate can be absorbed into the linear term. \hfill$\square$
+
+\newpage
+\section{A quadratic example for stiffness}
+
+The interior points of the larger circle have identical neighbourhoods
+within the block. Giving each point a private neighbour distinguishes
+them, but a leaf's neighbourhood is easily contained in another one.
+Two more vertices suffice to prevent that containment.
+
+\begin{proposition}\label{example}
+For every integer $m\ge3$ there is a set of diameter one affinely spanning
+$\R^4$ with $n=4m+2$ points, $m^2+4m$ edges and pairwise incomparable
+open neighbourhoods. Its graph is bipartite.
+\end{proposition}
+
+\begin{proof}
+In the standard orthonormal basis take unit vectors $u_1,\dots,u_m$
+on a small arc about $e_1$ in the first coordinate plane and
+$v_1,\dots,v_m$ on a small arc about $e_3$ in the last coordinate
+plane, all distinct. Put
+\[
+ R=1/\sqrt2,\qquad \delta=1/10,\qquad
+ t=\sqrt{1-(R+\delta)^2},\qquad h=\sqrt{1-\delta^2}-t .
+\]
+Take the points
+\[
+ \begin{array}{lll}
+ A_i=Ru_i, & C_i=-\delta u_i+t e_4, & D=-h e_4,\\
+ B_i=Rv_i, & F_i=-\delta v_i+t e_2, & E=-h e_2.
+ \end{array}
+\]
+Use $A,B,C,F$ for the indexed families. The six limiting positions
+as the arcs shrink are distinct, and each family has distinct points.
+Each of $A,B$ spans its coordinate plane affinely.
+
+All $A_i B_j$, $C_i D$ and $F_i E$ are unit segments. Moreover
+\[
+ |A_i-C_j|^2=1-2R\delta(1-u_i\cdot u_j),
+\]
+so precisely the matching pairs give equality, as for $B_i F_j$.
+Distances within a family tend to zero. The limiting squared
+distances for all remaining types are
+\[
+\begin{array}{c|ccccc}
+ \text{type}& AF,BC & AD,AE,BD,BE & CF & CE,FD & DE\\ \hline
+ \text{limit}& R^2+z & R^2+h^2 & 2z & z+h^2 & 2h^2
+\end{array}
+\qquad z=\delta^2+t^2.
+\]
+Since $t^2=0.49-\sqrt2/10$, we have $0.59<t<0.591$ and
+$0.4<h<0.41$. Every listed limit is strictly below one. By continuity
+one choice of positive arc lengths works for all $m$. This proves
+the edge count.
+
+The two parts are $A\cup F\cup\{D\}$ and $B\cup C\cup\{E\}$.
+Vertices in different parts have disjoint nonempty neighbourhoods.
+In the first part these are
+\[
+ N(A_i)=B\cup\{C_i\},\qquad N(F_j)=\{B_j,E\},\qquad N(D)=C .
+\]
+Within each family they have equal size and are distinct. The
+first two types have private elements $C_i$ and $E$ relative to
+each other. The last meets the first in one point and misses the
+second. Interchanging the two parts gives the same conclusions.
+\end{proof}
+
+Thus $e(X)/n^2\to1/16$. This proves the quadratic order along
+a sequence under (i). Every single deletion leaves an edge, so the
+graph is not vertex-critical. The vertices $C_i,F_i$ have degree
+two, so (ii) also fails.
+
+For comparison, applying the pyramid construction of Katz
+\cite[p.~118]{Ka} twice gives arbitrarily large examples satisfying
+both hypotheses. Take a regular odd $r$-gon, $r\ge5$, of diameter
+one and radius $R=1/(2\cos(\pi/(2r)))<1/\sqrt2$. In the orthogonal
+plane through its centre take two points at radius $\sqrt{1-R^2}$
+one unit apart. Their radius vectors are independent. The longest
+polygon chords form a cycle since $(r-1)/2$ is coprime to $r$.
+Its join with the new edge needs five colours, dropping to four
+after any vertex deletion. Each new vertex sees the polygon and the other new vertex. At each old vertex the two cycle neighbours and the two new points are affinely independent by projection to the
+orthogonal plane.
+
+\newpage
+\section{A point with coplanar neighbours}\label{compact}
+
+We turn from counting edges to adding them. Fix three noncollinear
+neighbours. The positions at unit distance from all three form a
+sphere, possibly reduced to a single point. In dimension four a
+positive radius gives a circle. For an earlier
+use of rotation with a different stopping rule, see Kupavskii and
+Polyanskii \cite[pp.~13--14, Lemma~22]{KP} on two regular simplices.
+Here the key step is to prove that some part of the sphere is forbidden.
+
+For a compact set $X$ of diameter one, a \emph{$k$-cover} is a cover
+by at most $k$ compact subsets of $X$ containing no unit pair.
+By compactness each has diameter strictly below one. Taking closures
+or removing overlaps in order shows that such a cover is equivalent
+to a partition into at most $k$ parts of diameter strictly below one.
+Call $X$ \emph{minimal} if it has no $k$-cover but each proper compact
+subset does, using the fixed threshold one throughout.
+
+\begin{theorem}\label{isolated}
+Let $X\subset\R^d$ be minimal for $k$, where $d\ge4$ and $k\ge5$.
+Let $x$ be isolated in $X$ with $\dim\aff N(x)\le2$. This dimension
+is then two. On the sphere $\Sigma$ of positions at unit distance
+from all of $N(x)$, some position has distance strictly greater than
+one from a point of $X\setminus\{x\}$.
+
+If $N(x)$ is relatively open in $X$, one can move $x$ continuously,
+preserving all old edges, distinctness and diameter, until it acquires
+a neighbour outside $\aff N(x)$. The resulting set still has no
+$k$-cover.
+\end{theorem}
+
+\subsection*{Preparing a cover}
+
+In a $k$-cover of a compact set, call the covering sets colours.
+We may make each of finitely many specified points belong to just
+one colour of our choice among those it already has. First thicken
+each nonempty colour slightly inside the set, taking a closed
+neighbourhood small enough to retain diameter below one. Choose
+disjoint relatively open neighbourhoods of the specified points inside
+their chosen colours, then delete each such neighbourhood from
+all other colours. The colour sets remain compact.
+
+Every point of $X$ has a neighbour. Otherwise its maximum distance
+to $X$ is strictly below one, as is that of every point in the
+closure of a sufficiently small open neighbourhood. Delete the
+neighbourhood, cover the remainder and add the closure to any colour.
+Also $x$ has at least $k$ neighbours. If it had fewer, cover the
+compact set $X\setminus\{x\}$, give each neighbour just one colour
+as above and put $x$ in a colour absent from $N(x)$.
+
+\subsection*{The sphere of positions}
+
+A line meets a sphere in at most two points, so $N(x)$ spans a plane
+$P$. Put the origin at the projection of $x$ onto $P$, let $Q=P^\perp$
+and write
+\[
+ v=(p_v,q_v)\in P\oplus Q,\qquad s_v=|p_v|,\quad t_v=|q_v|,
+ \qquad D=|x|,\quad \rho=\sqrt{1-D^2}.
+\]
+Thus $x\in Q$ and $N(x)$ lies on the circle of radius $\rho>0$ in
+$P$. Subtracting squared distances to three noncollinear neighbours
+gives $\Sigma=\{z\in Q:|z|=D\}$. No $w\in X\setminus\{x\}$ lies on
+$\Sigma$. Indeed $N(x)\subseteq N(w)$ would let $x$ join a colour
+containing $w$ in a cover of $X\setminus\{x\}$.
+
+\newpage
+\section{If the entire sphere is available}
+
+Assume for a contradiction that every position in $\Sigma$ lies
+within distance one of every $v\in X\setminus\{x\}$. Maximising the
+squared distance over $\Sigma$ gives
+\begin{equation}\label{whole}
+ s_v^2+(D+t_v)^2\le1,\qquad |v|^2\le\rho^2-2Dt_v .
+\end{equation}
+We allow equality here even when $v$ is not a neighbour of $x$.
+
+\subsection*{Four quadrants or a short arc}
+
+If $D\ge1/\sqrt2$, cover $X\setminus\{x\}$ by the preimages there
+of the four closed quadrants in $P$. Within one quadrant
+$p_v\cdot p_w\ge0$, so \eqref{whole} gives
+\[
+ |v-w|^2\le 2\rho^2-2(D-t_w)t_v-2Dt_w\le1
+\]
+since $t_w\le1-D<D$. Equality at one requires $D=\rho=1/\sqrt2$,
+$t_v=t_w=0$ and orthogonal projections of length $\rho$. Both points
+then belong to $N(x)$. At this radius the neighbours occupy a closed
+arc of angle at most $\pi/2$, by the angle argument of Section~2.
+Only its two ends could be orthogonal. Choose the axes off these
+directions so the pair shares no closed quadrant. The four compact
+sets and $\{x\}$ give a $k$-cover, a contradiction.
+
+Hence $D<1/\sqrt2$. Now $\rho>1/\sqrt2$, so the compact set $N(x)$
+lies on a closed arc of angle strictly below $\pi/2$. Choose the two
+extreme neighbours $y_0,y_1$ and let $C$ be their closed positive
+cone in $P$. For $w\ne x$ put $G_w=|w|^2-D^2$. The diameter gives
+\begin{equation}\label{ends}
+ 2p_w\cdot y_i\ge G_w\qquad(i=0,1).
+\end{equation}
+Each interior neighbour $y$ on the arc is of the form
+$\alpha y_0+\gamma y_1$ with $\alpha,\gamma>0$ and $\alpha+\gamma>1$,
+by strict convexity of the disc.
+
+If $D=0$, then $G_w>0$ for all $w\ne x$. By \eqref{ends},
+$2p_w\cdot y>G_w$, so $y$ sees only $x$. Compactness of
+$X\setminus\{x\}$ gives a small relatively open neighbourhood of $y$
+whose closure misses $x$ and has no edges to $X\setminus\{x\}$.
+Delete that neighbourhood, cover the rest, assign $x$ just one colour
+and add the closure to a different colour. This excludes $D=0$.
+
+\subsection*{Two open sets}
+
+For $0<D<1/\sqrt2$, write $p_v=\alpha_v y_0+\gamma_v y_1$ and
+$S_v=\alpha_v+\gamma_v$. Let $C^\circ$ denote the interior in $P$.
+Define disjoint relatively open sets
+\[
+ V=\{v\in X:p_v\in C^\circ,\ S_v>1+t_v/D\},\qquad
+ W=\{w\in X:-p_w\in C^\circ\}.
+\]
+The set $V$ contains all interior neighbours on the arc, so it is
+nonempty. The threshold on $S_v$ will let us control the boundary
+of $V$ as well as the edges between the two sets. Neither closure
+contains the isolated point $x$. With $N(U)=\bigcup_{v\in U}N(v)$,
+we claim
+\begin{equation}\label{claim}
+ N(\overline W)\subseteq V\cup\{y_0,y_1\},\quad
+ N(V)\subseteq W\cup\{x\},\quad
+ \overline V\subseteq V\cup\{y_0,y_1\}.
+\end{equation}
+
+\newpage
+\section{Edges and boundary points of the two sets}
+
+For neighbours $v,w\ne x$, expand $|v-w|^2=1$ using \eqref{whole}.
+This gives
+\begin{equation}\label{pair}
+ -2p_v\cdot p_w\ge -G_w+2(D-t_w)t_v.
+\end{equation}
+The difference between the two sides is
+$\rho^2-2Dt_v-|v|^2+2(t_vt_w+q_v\cdot q_w)$, so strictness in
+\eqref{whole} for $v$ implies strictness here. When $p_v\in C$,
+weight \eqref{ends} by $\alpha_v,\gamma_v$ and combine with
+\eqref{pair} to obtain
+\begin{equation}\label{combined}
+ 0\ge(S_v-1)G_w+2(D-t_w)t_v
+ = (S_v-1-t_v/D)G_w+\frac{t_v}{D}\big(s_w^2+(t_w-D)^2\big).
+\end{equation}
+This inequality too is strict if \eqref{whole} is strict for $v$.
+
+\begin{center}
+\begin{minipage}[c]{.35\linewidth}
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt]
+\draw (0,0) -- (72,-54) -- (72,54) -- cycle;
+\fill (0,0) circle (1.5pt) node[left] {$0$};
+\fill (72,-54) circle (1.5pt) node[right] {$y_0$};
+\fill (72,54) circle (1.5pt) node[right] {$y_1$};
+\node[left] at (72,0) {$S=1$};
+\draw[link,thick] (72,-54) arc (-36.8699:36.8699:90);
+\draw[link,thick] (81,-32) -- (81,32);
+\fill[link] (81,0) circle (1.6pt);
+\draw[link] (81,0) -- (99,0) node[right] {$p_v$};
+\end{tikzpicture}
+
+\end{minipage}\hfill
+\begin{minipage}[c]{.61\linewidth}
+\small\textbf{The threshold in the projection plane.}
+The line $S=1$ contains the chord. For fixed $t_v>0$, the
+line $S=1+t_v/D$ is parallel to the chord and farther from the
+origin. A point of $V$ must project strictly beyond this second
+line. A projection on the line itself (dot) would force equality
+in \eqref{combined} and put any neighbour other than $x$ on
+$\Sigma$. The last paragraph below excludes this possibility.
+\end{minipage}
+\end{center}
+\paragraph{Neighbours of $\overline W$.}
+Take $w\in\overline W$ and write $a=-p_w\in C$. By \eqref{ends},
+$-G_w/2\ge\max_i a\cdot y_i\ge0$. Since the cone is acute,
+$G_w=0$ forces $a=0$, thus $w\in\Sigma$, which was excluded.
+So $G_w<0$ and $t_w<D$. This $w$ is not a neighbour of $x$,
+as the projections of those neighbours lie in $C\setminus\{0\}$.
+For any neighbour $v$ of $w$, \eqref{pair} yields
+\[
+ a\cdot p_v\ge -G_w/2+(D-t_w)t_v\ge\max_i a\cdot y_i,\qquad
+ a\cdot p_v>0.
+\]
+In particular $a\ne0$. Since $s_v\le\rho$, the angle of $p_v$ from
+$a$ is at most the smaller angle of the two boundary rays from $a$.
+Thus $p_v\in C$, and on a boundary ray it must have length $\rho$.
+Then \eqref{whole} forces $t_v=0$, so $v$ is the corresponding endpoint.
+
+In the interior, $S_v>1+t_v/D$ follows from \eqref{combined} if
+$t_v>0$, since $G_w<0$ and $t_w<D$. If $t_v=0$ the same inequality
+gives $S_v\ge1$. Equality puts $p_v$ on the open chord, so $s_v<\rho$,
+making \eqref{combined} strict. This proves the first inclusion in
+\eqref{claim}.
+
+\paragraph{Neighbours of $V$.}
+Take $v\in V$ and a neighbour $w\ne x$. By \eqref{combined}, $G_w>0$
+is impossible. If $G_w=0$, then $t_w\le D$, so \eqref{pair} gives
+$p_v\cdot p_w\le0$. Yet $p_w\cdot y_i\ge0$ for both $i$.
+As $p_v$ is a strictly positive combination of the two basis vectors,
+$p_w=0$, again placing $w$ on $\Sigma$.
+
+Thus $G_w<0$ and $t_w<D$. As before $a=-p_w$ satisfies
+$a\cdot p_v\ge\max_i a\cdot y_i$ and $a\cdot p_v>0$. Extend
+$p_v$ radially to the circle. The resulting interior point of the
+arc still gives a value of $a\cdot p$ at least as large as at either endpoint. A positive maximum on the arc is therefore
+attained in its interior, in the direction of $a$. Hence $w\in W$.
+
+\paragraph{Boundary of $V$.}
+For $v\in\overline V\setminus V$, the coefficients are nonnegative
+and $S_v\ge1+t_v/D$. A zero coefficient forces $v$ to be an endpoint
+by $s_v\le\rho$. Otherwise $S_v=1+t_v/D$ and $v\notin N(x)$.
+Choose a neighbour $w$, necessarily distinct from $x$. If $t_v>0$,
+\eqref{combined} puts $w$ on $\Sigma$. If $t_v=0$ the open chord
+again makes \eqref{combined} strict. Both are impossible.
+
+\newpage
+\section{Completing the cover and moving the point}\label{finish}
+
+By minimality the proper compact subset $X\setminus(V\cup W)$ has
+a $k$-cover. Assign $y_0,y_1$ just one colour each, say $c_0,c_1$.
+Neither colour contains $x$. Add $\overline W$ to a colour different
+from both. This is safe by the first inclusion in \eqref{claim},
+since $\overline W$ misses $V$ and the endpoints.
+
+Now add the closed parts
+\[
+ \overline V\cap\{\alpha_v\ge\gamma_v\}\ \text{ to } c_0,\qquad
+ \overline V\cap\{\gamma_v\ge\alpha_v\}\ \text{ to } c_1 .
+\]
+By the last inclusion in \eqref{claim}, each part lies in $V$ apart
+from its possible corresponding endpoint. By the middle inclusion,
+points of $V$ have neighbours only in $W\cup\{x\}$, which misses
+both colours. If the colours agree, the endpoints were already
+nonadjacent. All colour sets remain compact. This $k$-cover of $X$
+contradicts minimality, proving that some point of $\Sigma$ violates
+the diameter constraint. In particular $D>0$.
+
+Suppose now that $N(x)$ is relatively open. The set
+$F=X\setminus(N(x)\cup\{x\})$ is compact and contains a point
+witnessing the violation. Since $\dim Q\ge2$, follow a continuous
+path on $\Sigma$ from $x$ to a violating position. The continuous
+function $z\mapsto\max_{w\in F}|z-w|$ starts below one and ends
+above one. Stop when it first reaches one. The new neighbour lies
+outside $P$, since distances from $P$ are constant along the path.
+There are no collisions and all old edges persist. Moving the isolated
+point defines a continuous edge-preserving map, so a compact independent
+cover of the image would pull back to one of $X$ with the same number
+of colours. This proves Theorem~\ref{isolated}. \hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{move}]
+A finite obstruction of minimum order is minimal in the compact
+sense, and remains so after each move since its order is unchanged.
+All points are isolated and all neighbourhoods relatively open.
+Apply Theorem~\ref{isolated} whenever a neighbourhood spans at most
+two dimensions. The edge count increases strictly and is bounded by
+$\binom{|X|}{2}$, so the process stops. No monotonicity of individual
+affine dimensions is needed.
+\end{proof}
+
+\subsection*{Scope}
+
+The regular unit $5$-simplex meets the hypotheses of Theorem~\ref{move}
+for $d=k=5$. Its neighbourhoods already span four dimensions, so no move
+is needed. For $d=4$ and $k=5$ the existence of a finite obstruction is left open.
+For a general minimal compact set we do not know that $N(x)$ is
+relatively open, and the maximum over $F$ used above may then
+fail to exist. Even after a successful move we have no assertion of
+continued minimality in the infinite case. These arguments do not
+reduce the four-dimensional Borsuk problem to finite diameter graphs.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{D} A. Dochtermann,
+\href{https://arxiv.org/abs/math/0605275v4}{Hom complexes and homotopy theory in the category of graphs},
+arXiv:math/0605275v4 (2008).
+\bibitem{Ka} M. Katz,
+\href{https://doi.org/10.1007/BF02187719}{Diameter-extremal subsets of spheres},
+\emph{Discrete Comput. Geom.} \textbf{4} (1989), 117--137.
+\bibitem{K} A. Kupavskii,
+\href{https://doi.org/10.1007/s00454-014-9581-x}{Diameter graphs in $\R^4$},
+\emph{Discrete Comput. Geom.} \textbf{51} (2014), 842--858.
+\bibitem{KP} A. B. Kupavskii and A. Polyanskii,
+\href{https://arxiv.org/abs/1402.3694v4}{Proof of Schur's conjecture in $\R^d$},
+arXiv:1402.3694v4 (2016).
+\bibitem{S} K. J. Swanepoel,
+\href{https://arxiv.org/abs/0707.0213v1}{Unit distances and diameters in Euclidean spaces},
+arXiv:0707.0213v1 (2007).
+\end{thebibliography}
+\end{document}
